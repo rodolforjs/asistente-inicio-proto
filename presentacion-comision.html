@@ -1031,7 +1031,7 @@ code{font-family:'IBM Plex Mono',monospace}
     <li class="a" style="--i:5"><i>1</i><b>Fechas</b><em>Conoce</em><span>Detecta y registra las ocasiones de tu gente.</span></li>
     <li class="a" style="--i:6"><i>2</i><b>Avisos</b><em>Anticipa</em><span>Te notifica antes de que la fecha llegue encima.</span></li>
     <li class="a" style="--i:7"><i>3</i><b>Propuestas</b><em>Propone</em><span>Llega con el regalo pensado y explica por qué.</span></li>
-    <li class="a" style="--i:8"><i>4</i><b>Compra</b><em>Respeta tu decisión</em><span>Solo con tu aprobación o autorización previa.</span></li>
+    <li class="a" style="--i:8"><i>4</i><b>Compra</b><em>Respeta tu decisión</em><span>Solo con tu aprobación.</span></li>
     <li class="a" style="--i:9"><i>5</i><b>Aprende</b><em>Mejora</em><span>Ajusta el perfil para la próxima fecha.</span></li>
   </ol>
 </section>
@@ -1087,14 +1087,14 @@ code{font-family:'IBM Plex Mono',monospace}
     <div class="nd d" style="left:365px;top:177px;width:170px;height:170px"><span>¿Es un regalo importante?</span></div>
     <div class="nd o" style="left:20px;top:382px;width:260px;height:100px">Muestra 3 opciones y tú eliges</div>
     <div class="nd o" style="left:620px;top:382px;width:260px;height:100px">Elige uno y te notifica</div>
-    <div class="nd ns" style="left:280px;top:592px;width:340px;height:80px">Apruebas o autorizas → compra</div>
+    <div class="nd ns" style="left:280px;top:592px;width:340px;height:80px">Tú apruebas y se compra</div>
   </div>
   <div class="ur a" style="--i:2"><h3>Escalada según los días</h3>
     <div class="st"><b>14 días</b><span><strong>Notificación con la propuesta</strong>Tiempo de sobra para que llegue.</span></div>
     <div class="st"><b>7 días</b><span><strong>Recordatorio</strong>Por otro canal: reloj o celular.</span></div>
     <div class="st"><b>2 días</b><span><strong>Urgente</strong>Prioriza despacho express.</span></div>
     <div class="st"><b>Día D</b><span><strong>Respaldo</strong>Envío en 3 horas o retiro en tienda de camino.</span></div>
-    <div class="rule">Si no hay respuesta, notifica por otro canal. Compra solo con aprobación o autorización previa.</div>
+    <div class="rule">Si no hay respuesta, notifica por otro canal. Compra solo con aprobación.</div>
   </div>
 </section>
 
@@ -1170,7 +1170,7 @@ code{font-family:'IBM Plex Mono',monospace}
 <section class="s" id="t23" data-st="Prototipo" data-bar="lt">
   <div class="cols">
     <div class="c a" style="--i:0;--k:#ee7a50"><div class="im"><img src="assets/comision/reloj.jpg" alt="Reloj con el regalo elegido"></div><div class="tx"><h3>Reloj</h3><span class="tag">Marcela</span><p>Aprueba una de 3 opciones con un toque.</p></div></div>
-    <div class="c a" style="--i:1;--k:#5c9a4f"><div class="im nt"><div class="nc"><small>Regi · ahora</small><b>Día del Padre: ya está pedido</b><span>Con tu autorización previa. Llega el 19 jun.</span></div></div><div class="tx"><h3>Celular</h3><span class="tag">Andrés</span><p>Con autorización previa, REGI elige y compra lo de menor importancia.</p></div></div>
+    <div class="c a" style="--i:1;--k:#5c9a4f"><div class="im nt"><div class="nc"><small>Regi · ahora</small><b>Día del Padre: ya está pedido</b><span>Lo aprobaste antes. Llega el 19 jun.</span></div></div><div class="tx"><h3>Celular</h3><span class="tag">Andrés</span><p>Si lo aprueba de antemano, REGI elige y compra lo de menor importancia.</p></div></div>
     <div class="c a" style="--i:2;--k:#6a4be0"><div class="im"><img src="assets/comision/auto.jpg" alt="Pantalla del auto con el rescate" style="object-position:30% 50%"></div><div class="tx"><h3>Auto</h3><span class="tag">Felipe</span><p>Recibe el rescate de camino: envío en 3 horas o retiro en tienda.</p></div></div>
     <div class="c a" style="--i:3;--k:#22291f"><div class="im"><img src="assets/comision/tienda.jpg" alt="Notificación al entrar a la tienda"></div><div class="tx"><h3>Tienda</h3><span class="tag">Al entrar a Creado</span><p>Una notificación que guía al regalo.</p></div></div>
   </div>
@@ -1236,7 +1236,7 @@ const AG=[['Ingesta','Normaliza y aplica consentimiento',C.b],['Detector de ocas
   e.insertAdjacentHTML('beforeend',h); })();
 
 /* swimlanes */
-(()=>{ const L=['Persona','REGI','Creado'], S=[[0,'Ingreso de información','Personas y permisos'],[1,'Registro de fechas','Desde calendario y correo'],[1,'Preferencias','Gustos y señales'],[1,'Planificación','Cuándo y cuánto'],[1,'Notificación','14 días antes'],[1,'Sugerencia','Con su motivo'],[0,'Aprobación','O autorización previa'],[2,'Compra y despacho','A tiempo o retiro'],[1,'Aprendizaje','Ajusta el perfil']];
+(()=>{ const L=['Persona','REGI','Creado'], S=[[0,'Ingreso de información','Personas y permisos'],[1,'Registro de fechas','Desde calendario y correo'],[1,'Preferencias','Gustos y señales'],[1,'Planificación','Cuándo y cuánto'],[1,'Notificación','14 días antes'],[1,'Sugerencia','Con su motivo'],[0,'Aprobación','Tú decides'],[2,'Compra y despacho','A tiempo o retiro'],[1,'Aprendizaje','Ajusta el perfil']];
   let h='';
   L.forEach((ln,r)=>{ h+=`<div class="ln" style="grid-row:${r+1};grid-column:1">${ln}</div>`; for(let c=0;c<S.length;c++){ const st=S[c]; h+=`<div class="cl ${['u','r','c'][r]}" style="grid-row:${r+1};grid-column:${c+2}">${st[0]===r?`<div class="bx"><span class="m">${String(c+1).padStart(2,'0')}</span>${st[1]}<br><small style="font-weight:400;opacity:.75">${st[2]}</small></div>`:''}</div>`; } });
   /* el aprendizaje vuelve a REGI */
