@@ -1071,11 +1071,6 @@ code{font-family:'IBM Plex Mono',monospace}
   </ol>
 </section>
 
-<!-- 15 · MAPA DE FLUJO -->
-<section class="s" id="s15" data-st="Arquitectura">
-  <div class="wrap"><h2 class="T a">Flujo completo</h2></div>
-  <div class="sw a" style="--i:1" id="sw"></div>
-</section>
 
 <!-- 16 · LÓGICA DE DECISIÓN -->
 <section class="s" id="s16" data-st="Arquitectura">
@@ -1217,7 +1212,7 @@ const AG=[['Ingesta','Lee tus apps, solo con tu permiso',C.b],['Detector de ocas
   e.insertAdjacentHTML('beforeend',h); })();
 
 /* swimlanes */
-(()=>{ const L=['Persona','REGI','Creado'], S=[[0,'Ingreso de información','Personas y permisos'],[1,'Registro de fechas','Desde calendario y correo'],[1,'Preferencias','Gustos y señales'],[1,'Planificación','Cuándo y cuánto'],[1,'Notificación','14 días antes'],[1,'Sugerencia','Con su motivo'],[0,'Aprobación','Tú decides'],[2,'Compra y despacho','A tiempo o retiro'],[1,'Aprendizaje','Ajusta el perfil']];
+(()=>{ if(!document.getElementById('sw')) return; const L=['Persona','REGI','Creado'], S=[[0,'Ingreso de información','Personas y permisos'],[1,'Registro de fechas','Desde calendario y correo'],[1,'Preferencias','Gustos y señales'],[1,'Planificación','Cuándo y cuánto'],[1,'Notificación','14 días antes'],[1,'Sugerencia','Con su motivo'],[0,'Aprobación','Tú decides'],[2,'Compra y despacho','A tiempo o retiro'],[1,'Aprendizaje','Ajusta el perfil']];
   let h='';
   L.forEach((ln,r)=>{ h+=`<div class="ln" style="grid-row:${r+1};grid-column:1">${ln}</div>`; for(let c=0;c<S.length;c++){ const st=S[c]; h+=`<div class="cl ${['u','r','c'][r]}" style="grid-row:${r+1};grid-column:${c+2}">${st[0]===r?`<div class="bx"><span class="m">${String(c+1).padStart(2,'0')}</span>${st[1]}<br><small style="font-weight:400;opacity:.75">${st[2]}</small></div>`:''}</div>`; } });
   /* el aprendizaje vuelve a REGI */
