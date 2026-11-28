@@ -863,21 +863,42 @@ code{font-family:'IBM Plex Mono',monospace}
 #t8 .nd b{color:#ffb889}
 #t8 .nd{border-top:0!important}
 #w13 .chain li+li::before{display:none}
+
+/* 1 · portada: foto de la tienda a sangre */
+#c1{background:#0f1410}
+#c1 .bgp{position:absolute;inset:0;background:url(assets/comision/terreno.jpg) 60% 45%/cover;filter:saturate(.85)}
+#c1 .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,12,.88) 0,rgba(12,16,12,.62) 45%,rgba(12,16,12,.15) 80%),linear-gradient(0deg,rgba(12,16,12,.7) 0,rgba(12,16,12,0) 35%)}
+#c1 .top{position:absolute;left:120px;top:90px;color:rgba(244,242,238,.75)}
+#c1 .ttl{position:absolute;left:120px;top:300px}
+#c1 h1{margin:0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:280px;line-height:.85;letter-spacing:-.065em;color:#f4f2ee}
+#c1 .ttl p{margin:28px 0 0;font-family:'Inter Tight',sans-serif;font-size:64px;font-weight:400;letter-spacing:-.035em;color:#f8ee6a}
+#c1 .foot{position:absolute;left:120px;right:120px;bottom:90px;display:flex;align-items:center;gap:28px;padding-top:28px;border-top:1px solid rgba(244,242,238,.3)}
+#c1 .foot img{width:88px;height:88px;background:#fff}
+#c1 .foot .m{display:block;color:rgba(244,242,238,.6)}
+#c1 .foot b{display:block;margin-top:6px;font-family:'Inter Tight',sans-serif;font-size:34px;font-weight:500;letter-spacing:-.02em;color:#f4f2ee}
+#c1 .tm{margin-left:auto;text-align:right}
+#c1 .tm .q-ph{display:block;margin-top:6px;font-size:18px}
+#t8 .hd{font-size:104px;width:860px}
+#t8 .nd{width:760px;font-size:38px}
+#c1 .bgp::after{background:linear-gradient(90deg,rgba(12,16,12,.92) 0,rgba(12,16,12,.72) 40%,rgba(12,16,12,.25) 75%),linear-gradient(0deg,rgba(12,16,12,.8) 0,rgba(12,16,12,0) 40%)}
 </style>
 </head>
 <body>
 <div id="deck">
 <div id="bar"><span>Diagnóstico</span><span>Definición</span><span>Oportunidad</span><span>Arquitectura</span><span>Prototipo</span><span>Iteración</span></div>
 
-<!-- 1 · PORTADA -->
-<section class="s" id="s1" data-st="">
-  <div class="org"></div>
-  <div class="mega a">Regi</div>
-  <figure class="shot a" style="--i:2"><img src="assets/comision/planner.jpg" alt="El planner de REGI"></figure>
-  <div class="vert m a" style="--i:3">Taller Integrado · Diseño de Interacción Digital · UDD · 2026</div>
-  <div class="tag a" style="--i:2"><b>Tu planner<br>de regalos.</b><span>Propuesta conceptual para Creado en Chile</span></div>
-  <img class="logo a" style="--i:4" src="https://creadoenchile.cl/cdn/shop/files/LOGO_NUEVO_3340b203-5dde-420d-abc5-60b616bafb77.png?v=1789483894&width=200" alt="Creado en Chile">
-  <div class="team a" style="--i:4"><span class="m">Equipo</span><span class="q-ph">[CONFIRMAR: NOMBRES DEL EQUIPO]</span></div>
+<section class="s k" id="c1" data-st="">
+  <div class="bgp"></div>
+  <div class="top m a">Taller Integrado · Diseño de Interacción Digital · UDD · 2026</div>
+  <div class="ttl">
+    <h1 class="a" style="--i:1">Regi</h1>
+    <p class="a" style="--i:2">Tu planner de regalos</p>
+  </div>
+  <div class="foot a" style="--i:3">
+    <img src="https://creadoenchile.cl/cdn/shop/files/LOGO_NUEVO_3340b203-5dde-420d-abc5-60b616bafb77.png?v=1789483894&width=200" alt="Creado en Chile">
+    <div><span class="m">Propuesta conceptual para</span><b>Creado en Chile</b></div>
+    <div class="tm"><span class="m">Equipo</span><span class="q-ph">[CONFIRMAR: NOMBRES DEL EQUIPO]</span></div>
+  </div>
 </section>
 
 <!-- 2 · PROCESO DEL TALLER -->
@@ -945,9 +966,9 @@ code{font-family:'IBM Plex Mono',monospace}
 <section class="s" id="t8" data-st="Definición">
   <div class="bgb"></div>
   <div class="pho a" style="--i:1"></div>
-  <div class="m kk a">Definición · Lo que cuesta olvidar</div>
-  <h2 class="hd a" style="--i:1">Olvidar una fecha cuesta <i>culpa,</i> <i>quedar mal,</i> un regalo <i>genérico</i> y <i>tensión</i> en la relación.</h2>
-  <p class="nd a" style="--i:3"><b>“Necesito ayuda</b> para recordar, anticipar y elegir regalos significativos, sin que esto se convierta en una carga.”</p>
+  <div class="m kk a">Lo que cuesta olvidar</div>
+  <h2 class="hd a" style="--i:1">Olvidar cuesta <i>culpa,</i> <i>quedar mal</i> y un regalo <i>genérico.</i></h2>
+  <p class="nd a" style="--i:3"><b>“Necesito ayuda</b> para recordar y elegir, sin que sea una carga.”</p>
 </section>
 
 <!-- 9 · POR QUÉ HOY NO ALCANZA -->
