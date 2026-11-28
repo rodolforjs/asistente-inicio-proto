@@ -891,6 +891,15 @@ code{font-family:'IBM Plex Mono',monospace}
 #w13 .chain b{margin-top:10px;font-size:40px}
 #w13 .chain em{margin-top:6px;font-size:14px}
 #w13 .chain span{margin-top:14px;font-size:22px;line-height:1.4}
+
+#w15 .fun{gap:10px}
+#w15 .fun li{flex-direction:row;justify-content:space-between;align-items:center;text-align:left;min-height:100px;padding:12px 22px}
+#w15 .fun li span{display:flex;flex-direction:column}
+#w15 .fun b{font-size:26px}
+#w15 .fun small{margin-top:2px;font-size:14px}
+#w15 .fun em{font-style:normal;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:44px;letter-spacing:-.04em;color:#f8ee6a;margin-left:14px}
+#w15 .fun li:first-child em{color:rgba(244,242,238,.6)}
+#w15 .fun li.o em{color:#22291f}
 </style>
 </head>
 <body>
@@ -1040,7 +1049,7 @@ code{font-family:'IBM Plex Mono',monospace}
       <path d="M1244 640 C 1300 640, 1300 410, 1352 410" marker-end="url(#aw)"/>
     </g>
   </svg>
-  <span class="col m a" style="--i:2;left:120px">01 · Entra</span><span class="col m a" style="--i:2;left:680px">02 · Se organiza</span><span class="col m a" style="--i:2;left:1360px">03 · Sale</span>
+  <span class="col m a" style="--i:2;left:120px">01 · Entra</span><span class="col m a" style="--i:2;left:680px">02 · Se organiza</span><span class="col m a" style="--i:2;left:1360px">03 · Sale: un regalo elegido</span>
   <div class="src">
     <div class="a" style="--i:3"><b>De la persona</b><p>Sus personas y relación, fechas confirmadas, presupuesto, cuánto quiere involucrarse, aprobaciones.</p></div>
     <div class="a" style="--i:4"><b>Del sistema, con permiso</b><p>Calendario, correo, contactos, mensajes, redes, historial de compras.</p></div>
@@ -1052,11 +1061,11 @@ code{font-family:'IBM Plex Mono',monospace}
     <div class="ent"><span>Persona</span><i>1 : N</i><span>Ocasión</span><i>1 : N</i><span>Propuesta</span><i>→</i><span class="o">Producto de Creado</span></div>
   </div>
   <ol class="fun">
-    <li class="a" style="--i:5;--w:440px"><b>Señales</b></li>
-    <li class="a" style="--i:6;--w:390px"><b>Perfil</b></li>
-    <li class="a" style="--i:7;--w:340px"><b>Filtro</b><small>presupuesto · stock · llega a tiempo · no repetido</small></li>
-    <li class="a" style="--i:8;--w:290px"><b>Orden</b><small>afinidad · sentido · oportunidad</small></li>
-    <li class="a o" style="--i:9;--w:240px"><b>Propuesta con motivo</b></li>
+    <li class="a" style="--i:5;--w:440px"><span><b>Perfil de la persona</b><small>relación, gustos y presupuesto</small></span><em>+</em></li>
+    <li class="a" style="--i:6;--w:440px"><span><b>Catálogo de Creado</b><small>todo lo disponible</small></span><em>30</em></li>
+    <li class="a" style="--i:7;--w:400px"><span><b>Filtra</b><small>presupuesto · stock · llega a tiempo · no repetido</small></span><em>8</em></li>
+    <li class="a" style="--i:8;--w:350px"><span><b>Ordena</b><small>afinidad · sentido · oportunidad</small></span><em>3</em></li>
+    <li class="a o" style="--i:9;--w:300px"><span><b>Propone</b><small>con su porqué</small></span><em>1</em></li>
   </ol>
 </section>
 
