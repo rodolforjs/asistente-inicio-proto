@@ -1105,19 +1105,19 @@ code{font-family:'IBM Plex Mono',monospace}
   <div class="wrap"><h2 class="T a">Arquitectura de agentes</h2></div>
   <div class="cols">
     <div class="col a" style="--i:1"><h3>Entradas</h3>
-      <div class="in"><b>Fuentes personales</b><span>Calendario, correo, contactos, WhatsApp, redes</span></div>
-      <div class="in"><b>Catálogo Creado</b><span>Shopify: productos, stock, precios</span></div>
-      <div class="in"><b>Logística</b><span>Zonas Express, tiempos de despacho</span></div>
-      <div class="in"><b>Historial</b><span>Compras y decisiones anteriores</span></div>
+      <div class="in"><b>Tus apps, con permiso</b><span>Calendario, correo, contactos, WhatsApp y redes</span></div>
+      <div class="in"><b>Catálogo de Creado</b><span>Productos, precios y stock disponible</span></div>
+      <div class="in"><b>Despacho</b><span>Zonas y cuánto tarda en llegar</span></div>
+      <div class="in"><b>Historial</b><span>Lo que ya regalaste y lo que aprobaste o cambiaste</span></div>
     </div>
-    <div class="col a" style="--i:2"><h3>Motor · 6 agentes</h3><div class="eng" id="eng"><div class="orq"><span>Orquestador</span><small>coordina a los 6</small></div></div></div>
+    <div class="col a" style="--i:2"><h3>Motor · 6 agentes</h3><div class="eng" id="eng"><div class="orq"><span>Orquestador</span><small>reparte el trabajo</small></div></div></div>
     <div class="col a" style="--i:3"><h3>Salidas</h3>
-      <div class="in"><b>Propuesta justificada</b><span>3 opciones o una elegida, con el porqué</span></div>
-      <div class="in"><b>Orden de compra y despacho</b><span>A la persona, a la oficina o retiro en tienda</span></div>
-      <div class="in"><b>Guía en tienda</b><span>Te lleva al regalo dentro de Creado</span></div>
+      <div class="in"><b>Un regalo con su porqué</b><span>Uno elegido, o 3 opciones si la fecha importa más</span></div>
+      <div class="in"><b>Pedido y despacho</b><span>Cuando apruebas: a la persona, a la oficina o retiro en tienda</span></div>
+      <div class="in"><b>Guía en la tienda</b><span>Si estás en Creado, te lleva hasta el regalo</span></div>
     </div>
   </div>
-  <div class="loop a" style="--i:4"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg><span class="m">Bucle de aprendizaje</span>Cada aprobación, rechazo o cambio ajusta el perfil de la persona.</div>
+  <div class="loop a" style="--i:4"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg><span class="m">Aprende</span>Cada vez que apruebas, rechazas o cambias algo, REGI ajusta la ficha de esa persona.</div>
 </section>
 
 <!-- 17 · INDICACIONES DE LOS AGENTES -->
@@ -1231,7 +1231,7 @@ const PIC={
 $$('[data-pic]').forEach(e=>e.innerHTML=PIC[e.dataset.pic]||'');
 
 /* motor: orquestador + 6 agentes en círculo */
-const AG=[['Ingesta','Normaliza y aplica consentimiento',C.b],['Detector de ocasiones','Fecha, tipo e importancia',C.p],['Perfilador','Relación, gustos, señales','#22291f'],['Curador','Persona × catálogo × presupuesto × stock',C.l],['Planificador','Cuándo avisar y cuánta autonomía','#8a857c'],['Mensajero','Canal y momento',C.r]];
+const AG=[['Ingesta','Lee tus apps, solo con tu permiso',C.b],['Detector de ocasiones','Encuentra fechas y cuánto importan',C.p],['Perfilador','Arma la ficha de cada persona','#22291f'],['Curador','Elige del catálogo según gustos, tope y stock',C.l],['Planificador','Decide cuándo notificarte y si eliges tú','#8a857c'],['Mensajero','Te notifica por celular, reloj, auto o tienda',C.r]];
 (()=>{ const e=$('#eng'), W=e.clientWidth||600, H=e.clientHeight||560; let h='<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="50" cy="48" r="35" fill="none" stroke="rgba(34,41,31,.18)" stroke-width="1" vector-effect="non-scaling-stroke"/>'+AG.map((a,i)=>{ const t=-Math.PI/2+i*Math.PI/3; return `<line x1="${50+14*Math.cos(t)}" y1="${48+14*Math.sin(t)}" x2="${50+27*Math.cos(t)}" y2="${48+24*Math.sin(t)}" stroke="rgba(34,41,31,.3)" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`; }).join('')+'</svg>';
   AG.forEach((a,i)=>{ const t=-Math.PI/2+i*Math.PI/3, x=50+37*Math.cos(t), y=48+33*Math.sin(t);
     h+=`<div class="ag" style="left:${x}%;top:${y}%"><i style="background:${a[2]};color:#fff">${i+1}</i><b>${a[0]}</b><span>${a[1]}</span></div>`; });
