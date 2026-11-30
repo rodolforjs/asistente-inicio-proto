@@ -902,6 +902,13 @@ code{font-family:'IBM Plex Mono',monospace}
 #w15 .fun li.o em{color:#22291f}
 #s16 .ur{top:340px}
 #s16 .fl{top:330px}
+#s16 .ur{left:120px;right:120px;top:440px;bottom:auto;display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px}
+#s16 .ur h3,#s16 .rule{grid-column:1/-1}
+#s16 .ur h3{margin-bottom:34px}
+#s16 .st{display:block;padding:30px 0 0;border-top:3px solid #22291f}
+#s16 .st b{display:block;font-size:100px;line-height:1;letter-spacing:-.03em}
+#s16 .st span{display:block;margin-top:22px;font-size:30px;line-height:1.35}
+#s16 .rule{margin-top:64px;justify-self:start;padding:22px 30px;font-size:26px}
 </style>
 </head>
 <body>
@@ -1075,17 +1082,6 @@ code{font-family:'IBM Plex Mono',monospace}
 <!-- 16 · LÓGICA DE DECISIÓN -->
 <section class="s" id="s16" data-st="Arquitectura">
   <div class="wrap"><h2 class="T a">Lógica de decisión y escalada</h2></div>
-  <div class="fl a" style="--i:1">
-    <svg width="900" height="700" style="position:absolute;inset:0" viewBox="0 0 900 700" fill="none" stroke="rgba(34,41,31,.45)" stroke-width="3">
-      <path d="M450 92v70"/><path d="M450 362v0"/><path d="M330 262H150v120"/><path d="M570 262h180v120"/><path d="M150 482v70h300"/><path d="M750 482v70H450"/><path d="M450 552v40"/>
-      <text x="200" y="250" fill="#ff6a1f" stroke="none" font-family="IBM Plex Mono" font-size="20">SÍ</text><text x="660" y="250" fill="#ff6a1f" stroke="none" font-family="IBM Plex Mono" font-size="20">NO</text>
-    </svg>
-    <div class="nd ns" style="left:300px;top:20px;width:300px;height:72px">Se acerca una fecha</div>
-    <div class="nd d" style="left:365px;top:177px;width:170px;height:170px"><span>¿Es un regalo importante?</span></div>
-    <div class="nd o" style="left:20px;top:382px;width:260px;height:100px">Muestra 3 opciones y tú eliges</div>
-    <div class="nd o" style="left:620px;top:382px;width:260px;height:100px">Elige uno y te notifica</div>
-    <div class="nd ns" style="left:280px;top:592px;width:340px;height:80px">Tú apruebas y se compra</div>
-  </div>
   <div class="ur a" style="--i:2"><h3>Escalada según los días</h3>
     <div class="st"><b>14 días</b><span><strong>Notificación con la propuesta</strong>Tiempo de sobra para que llegue.</span></div>
     <div class="st"><b>7 días</b><span><strong>Recordatorio</strong>Por otro canal: reloj o celular.</span></div>
