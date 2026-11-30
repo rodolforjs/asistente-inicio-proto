@@ -906,11 +906,72 @@ code{font-family:'IBM Plex Mono',monospace}
 #s16 .ur{top:360px;left:1000px}
 #s13 .cols{bottom:100px}
 #s17 .ra:last-child{border-bottom:0}
+
+/* ===== Etapa Propuesta: web, tienda y gráfica ===== */
+#pw .hd,#pg .hd{position:absolute;left:120px;right:120px;top:120px}
+#pw .m,#pt .m,#pg .m{display:block;font:600 20px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--l)}
+#pw .hd .T,#pg .hd .T{margin-top:16px;font-size:84px}
+#pw .row{position:absolute;left:120px;right:120px;top:330px;bottom:80px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:40px 56px}
+#pw .sh{margin:0;display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center;min-height:0}
+#pw .fr{position:relative;border-radius:16px;background:#fff;padding:30px 0 0;box-shadow:0 30px 60px -24px rgba(34,41,31,.35),0 0 0 1px rgba(34,41,31,.08);overflow:hidden}
+#pw .fr i{position:absolute;top:11px;width:9px;height:9px;border-radius:50%;background:#e4e0d8}#pw .fr i:nth-child(1){left:14px}#pw .fr i:nth-child(2){left:29px}#pw .fr i:nth-child(3){left:44px}
+#pw .fr img{display:block;width:100%;aspect-ratio:1440/756;object-fit:cover;object-position:top}
+#pw figcaption{display:grid;grid-template-columns:44px 1fr;column-gap:10px}
+#pw figcaption em{grid-row:1/4;font:700 40px/1 'Inter Tight',sans-serif;color:var(--l);font-style:normal}
+#pw figcaption b{font:600 30px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em}
+#pw figcaption span{display:grid;grid-template-columns:64px 1fr;margin-top:14px;font-size:22px;line-height:1.3;color:rgba(34,41,31,.78)}
+#pw figcaption span+span{margin-top:6px}
+#pw figcaption small{padding-top:5px;font:700 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(34,41,31,.5)}
+#pt .lf{position:absolute;left:120px;top:110px;width:760px;bottom:250px}
+#pt .pl{display:block;width:100%;height:calc(100% - 40px);margin-top:14px}
+#pt .rt{position:absolute;left:960px;right:120px;top:110px}
+#pt .rt .T{font-size:64px;line-height:1.02}
+#pt ol{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
+#pt li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start}
+#pt li i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font:700 22px Inter,sans-serif;font-style:normal;color:#22291f}
+#pt li b{display:flex;align-items:baseline;gap:12px;font:600 30px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em}
+#pt li b small{font:600 15px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(34,41,31,.5)}
+#pt li p{margin:6px 0 0;font-size:21px;line-height:1.35;color:rgba(34,41,31,.78)}
+#pt .cx{position:absolute;left:120px;right:120px;bottom:70px;display:grid;grid-template-columns:auto repeat(4,1fr);gap:34px;align-items:center;padding:26px 36px;background:#22291f;color:#f4f2ee;border-radius:22px}
+#pt .cx>b{font:600 26px/1.1 'Inter Tight',sans-serif;max-width:190px}
+#pt .cx div{display:flex;gap:14px;align-items:flex-start}
+#pt .cx svg{flex:none;width:30px;height:30px;color:var(--l)}
+#pt .cx p{margin:0;font-size:18px;line-height:1.35;color:rgba(244,242,238,.85)}
+#pg .gg{position:absolute;left:120px;right:120px;top:320px;bottom:70px;display:grid;grid-template-columns:1fr 1fr 1.35fr;grid-template-rows:1.15fr .85fr;grid-template-areas:"paleta personas aplicaciones" "tipografia creado porque";gap:22px}
+#pg .sl{background:#fff;border-radius:22px;padding:24px 28px;overflow:hidden;box-shadow:0 0 0 1px rgba(34,41,31,.06)}
+#pg h4{margin:0 0 14px;font:700 14px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--l)}
+#pg [data-slot="paleta"]{grid-area:paleta}#pg [data-slot="tipografia"]{grid-area:tipografia}#pg [data-slot="personas"]{grid-area:personas}#pg [data-slot="creado"]{grid-area:creado}
+#pg .sw{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+#pg .sw div{display:grid;grid-template-columns:46px 1fr;column-gap:12px;align-items:center}
+#pg .sw i{grid-row:1/4;width:46px;height:46px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(34,41,31,.1)}
+#pg .sw b{font-size:15px}#pg .sw code{font:500 13px 'IBM Plex Mono',monospace;color:rgba(34,41,31,.6)}#pg .sw small{font-size:12px;line-height:1.25;color:rgba(34,41,31,.6)}
+#pg .ty{padding:12px 0;border-top:1px solid rgba(34,41,31,.1)}#pg .ty:first-of-type{border-top:0;padding-top:0}
+#pg .ty span{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}#pg .ty:first-of-type span{font-size:56px;letter-spacing:-.045em}
+#pg .ty small{display:block;margin-top:6px;font-size:14px;color:rgba(34,41,31,.6)}
+#pg .sb{margin:-6px 0 12px;font-size:15px;color:rgba(34,41,31,.65)}
+#pg .pj{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#pg .pj img{width:100%;height:118px;object-fit:cover;border-radius:12px;display:block}
+#pg [data-slot="aplicaciones"]{grid-area:aplicaciones}
+#pg .ap{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:14px;align-items:start}
+#pg .ap figure{margin:0}#pg .ap figcaption{margin-top:8px;font-size:13px;line-height:1.3;color:rgba(34,41,31,.6)}
+#pg .ap img{display:block;width:100%;border-radius:12px;box-shadow:0 0 0 1px rgba(34,41,31,.08)}
+#pg .nt{background:#0e1014;color:#fff;border-radius:16px;padding:12px 14px}
+#pg .nt small{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.6)}#pg .nt small i{width:14px;height:14px;border-radius:4px;background:#ff5924}
+#pg .nt b{display:block;margin-top:6px;font-size:14px;line-height:1.25}#pg .nt span{display:block;margin-top:3px;font-size:13px;color:rgba(255,255,255,.75)}
+#pg .tg{position:relative;background:#fffdf8;border:1.5px solid #22291f;border-radius:6px;padding:12px 14px 22px}
+#pg .tg em{font:700 11px Inter,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#ff5924}
+#pg .tg b{display:block;margin-top:4px;font:600 16px/1.15 'Inter Tight',sans-serif}#pg .tg span{display:block;margin-top:5px;font-size:12.5px;line-height:1.3;color:rgba(34,41,31,.75)}
+#pg .tg small{position:absolute;right:12px;bottom:6px;font:700 11px Inter,sans-serif;color:rgba(34,41,31,.45)}
+#pg .lk{display:flex;align-items:center;gap:14px}#pg .lk img{width:64px;height:64px;object-fit:contain;background:#fff}#pg .lk b{font:600 40px 'Inter Tight',sans-serif;letter-spacing:-.03em}
+#pg [data-slot="creado"] p{margin:14px 0 0;font-size:17px;line-height:1.4;color:rgba(34,41,31,.78)}
+#pg [data-slot="porque"]{grid-area:porque;background:#22291f;color:#f4f2ee}
+#pg [data-slot="porque"] h4{grid-column:1/-1}
+#pg [data-slot="porque"] p{margin:0 0 14px;font-size:17px;line-height:1.35;color:rgba(244,242,238,.8)}
+#pg [data-slot="porque"] p b{display:block;margin-bottom:2px;font:600 21px/1.15 'Inter Tight',sans-serif;color:#f4f2ee}
 </style>
 </head>
 <body>
 <div id="deck">
-<div id="bar"><span>Diagnóstico</span><span>Definición</span><span>Oportunidad</span><span>Arquitectura</span><span>Prototipo</span><span>Iteración</span></div>
+<div id="bar"><span>Diagnóstico</span><span>Definición</span><span>Oportunidad</span><span>Arquitectura</span><span>Propuesta</span><span>Iteración</span></div>
 
 <section class="s k" id="c1" data-st="">
   <div class="bgp"></div>
@@ -929,7 +990,7 @@ code{font-family:'IBM Plex Mono',monospace}
 <!-- 2 · PROCESO DEL TALLER -->
 <section class="s" id="t2" data-st="Diagnóstico">
   <h2 class="T a">Proceso del taller</h2>
-  <ol class="stg a" style="--i:1"><li><i>01</i>Diagnóstico</li><li><i>02</i>Definición</li><li><i>03</i>Oportunidad</li><li><i>04</i>Arquitectura</li><li><i>05</i>Prototipo</li><li><i>06</i>Iteración</li></ol>
+  <ol class="stg a" style="--i:1"><li><i>01</i>Diagnóstico</li><li><i>02</i>Definición</li><li><i>03</i>Oportunidad</li><li><i>04</i>Arquitectura</li><li><i>05</i>Propuesta</li><li><i>06</i>Iteración</li></ol>
   <div class="hit">
     <div class="a" style="--i:2"><span class="m">Ago</span><h4>Terreno + primera propuesta</h4><p class="rs"><b>Rescatamos</b>Se sale con un solo objeto.</p><p class="dj"><b>Dejamos</b><s>El tótem: tecnología primero y copiar la web en la tienda.</s></p></div>
     <div class="a" style="--i:3"><span class="m">Sep · Certamen I</span><h4>Exploración sugerida</h4><p class="rs"><b>Rescatamos</b>Sugerir por contexto.</p><p class="dj"><b>Dejamos</b><s>La tienda como centro.</s></p></div>
@@ -1167,7 +1228,24 @@ code{font-family:'IBM Plex Mono',monospace}
 </section>
 
 <!-- 23 · LOS SOPORTES DEL MISMO SISTEMA -->
-<section class="s" id="t23" data-st="Prototipo" data-bar="lt">
+<!-- PROPUESTA 1 · LA WEB -->
+<section class="s" id="pw" data-st="Propuesta">
+  <div class="hd a"><span class="m">La web · dentro de creadoenchile.cl</span><h2 class="T">Donde se ordena el año</h2></div>
+  <div class="row"><figure class="sh a" style="--i:1"><div class="fr"><i></i><i></i><i></i><img src="assets/comision/web/1-conectar.jpg" alt="Conectar"></div><figcaption><em>1</em><b>Conectar</b><span><small>Tú</small>Conectas tus apps.</span><span><small>Regi</small>Lee y encuentra tus fechas.</span></figcaption></figure><figure class="sh a" style="--i:2"><div class="fr"><i></i><i></i><i></i><img src="assets/comision/web/3-planner.jpg" alt="Mi planner"></div><figcaption><em>2</em><b>Mi planner</b><span><small>Tú</small>Ves lo que se viene.</span><span><small>Regi</small>Ya pensó lo próximo.</span></figcaption></figure><figure class="sh a" style="--i:3"><div class="fr"><i></i><i></i><i></i><img src="assets/comision/web/4-propuesta.jpg" alt="Propuesta"></div><figcaption><em>3</em><b>Propuesta</b><span><small>Tú</small>Ves una opción con su motivo.</span><span><small>Regi</small>Revisó 30 y dejó 1.</span></figcaption></figure><figure class="sh a" style="--i:4"><div class="fr"><i></i><i></i><i></i><img src="assets/comision/web/5-aprobar.jpg" alt="Aprobar"></div><figcaption><em>4</em><b>Aprobar</b><span><small>Tú</small>Revisas y pagas.</span><span><small>Regi</small>Dejó lista la entrega y la tarjeta.</span></figcaption></figure></div>
+</section>
+<!-- PROPUESTA 2 · LA TIENDA
+  Nota para presentar: regla del plano: mientras menos quiere pensar la persona, más cerca de la entrada está lo que necesita.
+  Bajamos de 9 a 4 zonas porque en un local chico nadie lee 9 destinos. Lo que cambia cada semana son las ocasiones, no las zonas. -->
+<section class="s" id="pt" data-st="Propuesta">
+  <div class="lf a" style="--i:1"><span class="m">La tienda · masterplan sobre el planograma de MUT</span><svg class="pl" viewBox="110 170 720 840" aria-label="Masterplan de la tienda sobre el planograma de MUT"><defs><radialGradient id="tz1"><stop offset="0" stop-color="#ee7a50" stop-opacity=".95"/><stop offset=".55" stop-color="#ee7a50" stop-opacity=".55"/><stop offset="1" stop-color="#ee7a50" stop-opacity="0"/></radialGradient><radialGradient id="tz2"><stop offset="0" stop-color="#f8ee6a" stop-opacity=".95"/><stop offset=".55" stop-color="#f8ee6a" stop-opacity=".55"/><stop offset="1" stop-color="#f8ee6a" stop-opacity="0"/></radialGradient><radialGradient id="tz3"><stop offset="0" stop-color="#8dc67f" stop-opacity=".95"/><stop offset=".55" stop-color="#8dc67f" stop-opacity=".55"/><stop offset="1" stop-color="#8dc67f" stop-opacity="0"/></radialGradient><radialGradient id="tz4"><stop offset="0" stop-color="#f3b3a8" stop-opacity=".95"/><stop offset=".55" stop-color="#f3b3a8" stop-opacity=".55"/><stop offset="1" stop-color="#f3b3a8" stop-opacity="0"/></radialGradient><clipPath id="tcp"><polygon points="150,320 444,320 444,200 612,200 612,614 786,614 786,936 150,936"/></clipPath></defs>
+<polygon points="150,320 444,320 444,200 612,200 612,614 786,614 786,936 150,936" fill="#fffdf8"/><g clip-path="url(#tcp)"><circle cx="213" cy="824" r="150" fill="url(#tz1)"/><circle cx="455" cy="635" r="150" fill="url(#tz2)"/><circle cx="216" cy="394" r="120" fill="url(#tz3)"/><circle cx="196" cy="590" r="120" fill="url(#tz3)"/><circle cx="528" cy="323" r="120" fill="url(#tz3)"/><circle cx="699" cy="652" r="120" fill="url(#tz3)"/><circle cx="668" cy="841" r="150" fill="url(#tz4)"/></g><rect x="150" y="712" width="126" height="216" fill="none" stroke="#22291f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/><rect x="150" y="474" width="92" height="233" fill="none" stroke="#22291f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/><rect x="150" y="320" width="132" height="149" fill="none" stroke="#22291f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/><rect x="444" y="200" width="168" height="246" fill="none" stroke="#22291f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/><rect x="354" y="578" width="202" height="115" fill="none" stroke="#22291f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/><rect x="612" y="614" width="174" height="76" fill="none" stroke="#22291f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/><rect x="612" y="760" width="112" height="162" fill="none" stroke="#22291f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 6"/>
+<polygon points="150,320 444,320 444,200 612,200 612,614 786,614 786,936 150,936" fill="none" stroke="#1C1B19" stroke-width="10" stroke-linejoin="round"/>
+<rect x="392" y="926" width="160" height="20" fill="#f4f2ee"/><path d="M472 992V950M458 964l14-14 14 14" fill="none" stroke="#22291f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="472" y="1006" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#22291f">ACCESO</text><circle cx="213" cy="824" r="24" fill="#22291f"/><text x="213" y="832" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#fff">1</text><circle cx="455" cy="635" r="24" fill="#22291f"/><text x="455" y="643" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#fff">2</text><circle cx="216" cy="394" r="24" fill="#22291f"/><text x="216" y="402" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#fff">3</text><circle cx="668" cy="841" r="24" fill="#22291f"/><text x="668" y="849" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#fff">4</text></svg></div>
+  <div class="rt"><h2 class="T a">Lo rápido adelante, lo que se recorre al fondo</h2><ol><li class="a" style="--i:2"><i style="background:#ee7a50">1</i><div><b>Regalos listos<small>Frente</small></b><p>Tres repisas preenvueltas por intención: rápido y bien, con cariño, para emocionar. La ocasión va en la etiqueta y hay una muestra sin envolver.</p></div></li><li class="a" style="--i:3"><i style="background:#f8ee6a">2</i><div><b>Regalos sugeridos<small>Mesa central</small></b><p>Un trío por ocasión y monto: mi favorita, la más económica y la más distinta, con el motivo en la voz de Regi.</p></div></li><li class="a" style="--i:4"><i style="background:#8dc67f">3</i><div><b>Explora<small>Muros por categoría</small></b><p>Se recorre con calma; incluye souvenirs.</p></div></li><li class="a" style="--i:5"><i style="background:#f3b3a8">4</i><div><b>Caja<small>Junto a la salida</small></b><p>Sale envuelto y con tarjeta, y queda registrado en Regi.</p></div></li></ol></div>
+  <div class="cx a" style="--i:7"><b>Cómo se conecta con Regi</b><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><p>Sin pantallas en tienda: todo lo digital pasa por el celular.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p>Si tienes una fecha cerca, Regi te notifica al entrar y te guía al regalo.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><p>Con una foto guardas en Regi lo que viste para alguien.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><p>En la boleta, “¿Te lo recuerdo el próximo año?”, solo para quien aún no usa Regi.</p></div></div>
+</section>
+<section class="s" id="t23" data-st="Propuesta" data-bar="lt">
   <div class="cols">
     <div class="c a" style="--i:0;--k:#ee7a50"><div class="im"><img src="assets/comision/reloj.jpg" alt="Reloj con el regalo elegido"></div><div class="tx"><h3>Reloj</h3><span class="tag">Marcela</span><p>Aprueba una de 3 opciones con un toque.</p></div></div>
     <div class="c a" style="--i:1;--k:#5c9a4f"><div class="im nt"><div class="nc"><small>Regi · ahora</small><b>Día del Padre: ya está pedido</b><span>Lo aprobaste antes. Llega el 19 jun.</span></div></div><div class="tx"><h3>Celular</h3><span class="tag">Andrés</span><p>Si lo aprueba de antemano, REGI elige y compra lo de menor importancia.</p></div></div>
@@ -1175,6 +1253,53 @@ code{font-family:'IBM Plex Mono',monospace}
     <div class="c a" style="--i:3;--k:#22291f"><div class="im"><img src="assets/comision/tienda.jpg" alt="Notificación al entrar a la tienda"></div><div class="tx"><h3>Tienda</h3><span class="tag">Al entrar a Creado</span><p>Una notificación que guía al regalo.</p></div></div>
   </div>
 </section>
+<!-- PROPUESTA 4 · GRÁFICA (modular: todo el contenido sale de GRAFICA_CONFIG, más abajo) -->
+<section class="s" id="pg" data-st="Propuesta">
+  <div class="hd a"><span class="m">Propuesta gráfica · la identidad sale de la web</span><h2 class="T">Una sola voz en todos los soportes</h2></div>
+  <div class="gg">
+    <div class="sl a" style="--i:1" data-slot="paleta"></div>
+    <div class="sl a" style="--i:2" data-slot="tipografia"></div>
+    <div class="sl a" style="--i:3" data-slot="personas"></div>
+    <div class="sl a" style="--i:4" data-slot="aplicaciones"></div>
+    <div class="sl a" style="--i:5" data-slot="creado"></div>
+    <div class="sl a" style="--i:6" data-slot="porque"></div>
+  </div>
+</section>
+<script>
+/* Propuesta gráfica: cambiar colores, textos o imágenes aquí, sin tocar el layout */
+const GRAFICA_CONFIG={
+  paleta:{t:'Paleta',items:[
+    ['#ff5924','Naranja Regi','Acciones y avisos'],
+    ['#0e1014','Tinta','Textos y la tarjeta de la fecha'],
+    ['#f5f7f9','Fondo','Base sobria de la web'],
+    ['#22a06b','Verde','Aprobado y confirmaciones'],
+    ['#ee7a50','Coral','Personajes'],['#8dc67f','Hoja','Personajes'],['#f8ee6a','Sol','Personajes'],['#f3b3a8','Rosa','Personajes']]},
+  tipografia:{t:'Tipografía',items:[['Inter Tight','Titulares','Tu gente.'],['Inter','Texto e interfaz','Lo elegí porque queda dentro del tope.']]},
+  personas:{t:'Personajes',sub:'Uno por persona, nacen de lo que Regi sabe',img:['pj-mama','pj-andres','pj-carla','pj-abuela','pj-papa','pj-pareja']},
+  aplicaciones:{t:'Aplicaciones',items:[
+    {k:'img',src:'comp-propuesta',cap:'Web · la propuesta con su motivo'},
+    {k:'notif',cap:'Celular · notificación',app:'Regi · ahora',b:'Cumpleaños de Mamá en 14 días',s:'Ya tengo una idea para ella.'},
+    {k:'tag',cap:'Tienda · etiqueta de la mesa',top:'Mi favorita',occ:'Para Amigo secreto',why:'Queda dentro del tope, se ve cuidada y le sirve a cualquiera.'}]},
+  creado:{t:'Con Creado',logo:'https://creadoenchile.cl/cdn/shop/files/LOGO_NUEVO_3340b203-5dde-420d-abc5-60b616bafb77.png?v=1789483894&width=200',txt:'El logo de Creado firma cada pantalla; Regi es la voz que habla dentro. Misma curaduría, otra forma de recorrerla.'},
+  porque:{t:'Por qué',items:[
+    ['Personajes de tu gente','El sistema habla de personas, no de productos.'],
+    ['Voz en primera persona, con motivo','Propone y explica por qué.'],
+    ['Colores vivos sobre fondo sobrio','Cercanía sin perder la curaduría de Creado.']]}
+};
+(()=>{
+  const C=GRAFICA_CONFIG, el=k=>document.querySelector('#pg [data-slot="'+k+'"]'), A='assets/comision/web/';
+  el('paleta').innerHTML='<h4>'+C.paleta.t+'</h4><div class="sw">'+C.paleta.items.map(([h,n,u])=>'<div><i style="background:'+h+'"></i><b>'+n+'</b><code>'+h+'</code><small>'+u+'</small></div>').join('')+'</div>';
+  el('tipografia').innerHTML='<h4>'+C.tipografia.t+'</h4>'+C.tipografia.items.map(([f,u,m])=>'<div class="ty"><span style="font-family:\''+f+'\',sans-serif">'+m+'</span><small>'+f+' · '+u+'</small></div>').join('');
+  el('personas').innerHTML='<h4>'+C.personas.t+'</h4><p class="sb">'+C.personas.sub+'</p><div class="pj">'+C.personas.img.map(n=>'<img src="'+A+n+'.jpg" alt="">').join('')+'</div>';
+  el('aplicaciones').innerHTML='<h4>'+C.aplicaciones.t+'</h4><div class="ap">'+C.aplicaciones.items.map(x=>
+    x.k==='img'?'<figure><img src="'+A+x.src+'.jpg" alt=""><figcaption>'+x.cap+'</figcaption></figure>'
+   :x.k==='notif'?'<figure><div class="nt"><small><i></i>'+x.app+'</small><b>'+x.b+'</b><span>'+x.s+'</span></div><figcaption>'+x.cap+'</figcaption></figure>'
+   :'<figure><div class="tg"><em>'+x.top+'</em><b>'+x.occ+'</b><span>'+x.why+'</span><small>Regi</small></div><figcaption>'+x.cap+'</figcaption></figure>').join('')+'</div>';
+  el('creado').innerHTML='<h4>'+C.creado.t+'</h4><div class="lk"><img src="'+C.creado.logo+'" alt="Creado en Chile"><b>Regi</b></div><p>'+C.creado.txt+'</p>';
+  el('porque').innerHTML='<h4>'+C.porque.t+'</h4>'+C.porque.items.map(([a,b])=>'<p><b>'+a+'</b>'+b+'</p>').join('');
+})();
+</script>
+
 
 
 <!-- 25 · APRENDIZAJES + CIERRE -->
@@ -1231,7 +1356,7 @@ const AG=[['Ingesta','Lee tus apps, solo con tu permiso',C.b],['Detector de ocas
 })();
 
 /* navegación */
-const S=$$('.s'), N=S.length, STAGES=['Diagnóstico','Definición','Oportunidad','Arquitectura','Prototipo','Iteración'];
+const S=$$('.s'), N=S.length, STAGES=['Diagnóstico','Definición','Oportunidad','Arquitectura','Propuesta','Iteración'];
 let cur=0;
 function fit(){ const k=Math.min(innerWidth/1920,innerHeight/1080); $('#deck').style.transform=`scale(${k}) translate(-50%,-50%)`; $('#deck').style.transformOrigin='0 0'; $('#deck').style.left='50%'; $('#deck').style.top='50%'; }
 function go(i,push=true){ cur=Math.max(0,Math.min(N-1,i)); S.forEach((s,j)=>s.classList.toggle('on',j===cur));
