@@ -65,6 +65,7 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 .lp i{width:66px;height:42px;border-radius:999px;background:linear-gradient(90deg,#ff5924,#ff3d8b,#5b7cff,#27d9a6,#ff5924);background-size:300% 100%;animation:wv 2.4s linear infinite}
 @keyframes wv{to{background-position:300% 0}}
 .on .lp{animation:lpf 3s ease-in-out infinite alternate}
+.pn{position:absolute;left:16px;bottom:16px;padding:8px 16px;border-radius:999px;background:var(--crema);font:600 22px 'Inter Tight',sans-serif;color:var(--ink)}
 @keyframes lpf{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 </style></head><body>
 <div id="st"><div class="tb"></div><div id="devs"></div></div>
@@ -125,10 +126,10 @@ return (n,cls='') => { const x=PORT[n], a=TILT[n]||0; return `<svg class="pt ${c
 })();
 /* dispositivos sobre la mesa (coordenadas de la escena 1920x1080) */
 const D=[
-  {k:'ph', x:150, y:250, w:230,h:480, r:-3},
-  {k:'ipad',x:420, y:150, w:820,h:610, r:1.5},
-  {k:'ipad',x:1290,y:90,  w:480,h:640, r:-1},
-  {k:'ph', x:1300,y:790, w:470,h:225, r:2},
+  {k:'ph', x:150, y:250, w:230,h:480, r:0},
+  {k:'ipad',x:420, y:150, w:820,h:610, r:0},
+  {k:'ipad',x:1290,y:90,  w:480,h:640, r:0},
+  {k:'ph', x:1290,y:790, w:480,h:225, r:0},
 ];
 const G='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg>';
 const big=n=>pjPortrait(n).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:-170px;top:-540px;width:1700px;height:1700px" ');
@@ -186,12 +187,35 @@ const s8=`<div class="lay" style="background:var(--hoja)">
   <div style="position:absolute;left:1360px;top:850px;width:390px;height:84px;display:flex;align-items:center;padding:0 30px;border-radius:999px;background:var(--crema);font:500 26px Inter,sans-serif;color:#748297">Escríbele a Regi…<span style="position:absolute;right:12px;width:60px;height:60px;border-radius:50%;background:var(--nar)"></span></div>
 </div>`;
 
-const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),s3,P('Andrés','var(--hoja)','2','ABR','Anda en bici a todos lados','var(--crema)'),s4,s6,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),s8];
-const ART=SC.join('');
+/* escenas individuales: cada pantalla tiene su propia composición (se dibuja dentro de su rectángulo) */
+const R=i=>{ const d=D[i], ins=d.k==='ipad'?22:11; return {x:d.x+ins,y:d.y+ins,w:d.w-2*ins,h:d.h-2*ins,ph:d.k==='ph',land:d.w>d.h}; };
+const box=(i,html,bg)=>{ const r=R(i); return `<div style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;overflow:hidden;background:${bg||'transparent'}">${html}</div>`; };
+/* Tu gente: un personaje distinto en cada pantalla */
+const GENTE=['Papá','Abuela Rosa','Pareja','Andrés'];
+const sGente=i=>`<div class="lay" style="background:var(--ink)">${box(i,`${pjPortrait(GENTE[i]).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:100%;height:100%" ')}<div class="pn">${GENTE[i]}</div>`)}</div>`;
+/* Te aviso: la misma fecha vista en cuatro momentos, una pantalla bloqueada por dispositivo */
+const AV=[['14 días','Cumpleaños de Mamá en 14 días.','Ya tengo una idea para ella.','var(--coral)','var(--ink)'],
+          ['7 días','Te dejé la propuesta para Mamá.','Mamá ¿Cuál es tu Historia? · $29.990','var(--ink)','var(--crema)'],
+          ['2 días','Si lo apruebas hoy, llega a tiempo.','Un toque y queda listo.','var(--sol)','var(--ink)'],
+          ['Día D','Hoy es el cumple de Mamá.','Ya va en camino.','var(--rosa)','var(--ink)']];
+const sAvisos=i=>{ const [t,b,s2,bg,tc]=AV[i], r=R(i);
+  if(r.ph&&r.land) return `<div class="lay" style="background:var(--ink)">${box(i,`
+    <div class="T" style="left:54px;top:50%;transform:translateY(-50%);font-size:80px;line-height:.85;color:${tc};white-space:normal;width:150px">${t.replace(' ','<br>')}</div>
+    <div class="nt" style="left:200px;right:12px;top:50%;transform:translateY(-50%);padding:16px 18px;border-radius:22px"><small><i>${G}</i>Regi · ahora</small><b style="font-size:22px">${b}</b><div style="margin-top:4px;font:500 15px Inter,sans-serif;color:rgba(255,255,255,.7)">${s2}</div></div>`,bg)}</div>`;
+  const ph=r.ph; return `<div class="lay" style="background:var(--ink)">${box(i,`
+  <div class="T" style="left:${ph?18:34}px;top:${ph?60:40}px;font-size:${ph?108:(r.w>600?260:170)}px;line-height:.84;color:${tc};white-space:normal">${ph?t.replace(' ','<br>'):t}</div>
+  <div class="nt" style="left:${ph?10:28}px;right:${ph?10:28}px;bottom:${ph?14:30}px;${ph?'padding:14px 16px;border-radius:22px':''}"><small><i>${G}</i>Regi · ahora</small><b style="${ph?'font-size:21px':''}">${b}</b><div style="margin-top:6px;font:500 ${ph?15:20}px Inter,sans-serif;color:rgba(255,255,255,.7)">${s2}</div></div>`,bg)}</div>`; };
+/* Regi trabajando: cada pantalla con su propio orbe y su estado */
+const WK=['Leyendo tu calendario','Aprendiendo de Mamá','Viendo 30 regalos','Calendario al día'];
+const sWork=i=>{ const r=R(i), m=Math.min(r.w,r.h); return `<div class="lay" style="background:var(--ink)">${box(i,`
+  <div class="orb" style="left:${r.w/2-m*.45}px;top:${r.h/2-m*.45}px;width:${m*.9}px;height:${m*.9}px;opacity:.9;animation-delay:${-i*2}s"></div>
+  <div style="position:absolute;inset:0;display:grid;place-items:center"><div class="lp" style="position:relative;${r.ph?'height:58px;font-size:20px;padding:0 20px 0 12px;gap:10px':''}"><i style="${r.ph?'width:40px;height:26px':''}"></i>${r.ph&&!r.land?'Leyendo…':WK[i]}</div></div>`)}</div>`; };
+const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,s3,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),s8];
+const ART=i=>SC.map(x=>typeof x==='function'?x(i):x).join('');
 document.getElementById('devs').innerHTML=D.map((d,i)=>{
   const isl=d.k==='ph'?(d.w>d.h?`<span class="isl" style="left:22px;top:${d.h/2-40}px;width:24px;height:80px"></span>`:`<span class="isl" style="left:${d.w/2-45}px;top:22px;width:90px;height:24px"></span>`):'';
   const cam=d.k==='ipad'?(d.w>d.h?`<span class="cam" style="left:7px;top:${d.h/2-4}px"></span>`:`<span class="cam" style="left:${d.w/2-4}px;top:7px"></span>`):'';
-  return `<div class="dv ${d.k}" style="left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px;transform:rotate(${d.r}deg)">${cam}${isl}<div class="sc"><div class="art">${ART}</div></div></div>`;
+  return `<div class="dv ${d.k}" style="left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px;transform:rotate(${d.r}deg)">${cam}${isl}<div class="sc"><div class="art">${ART(i)}</div></div></div>`;
 }).join('');
 /* cada pantalla muestra su trozo: contra-rota y desplaza la escena según su posición */
 document.querySelectorAll('.dv').forEach((el,i)=>{ const d=D[i], ins=d.k==='ipad'?22:11, a=el.querySelector('.art');
