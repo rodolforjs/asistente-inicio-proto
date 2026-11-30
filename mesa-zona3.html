@@ -67,6 +67,36 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 .on .lp{animation:lpf 3s ease-in-out infinite alternate}
 .pn{position:absolute;left:16px;bottom:16px;padding:8px 16px;border-radius:999px;background:var(--crema);font:600 22px 'Inter Tight',sans-serif;color:var(--ink)}
 @keyframes lpf{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+
+/* chat */
+.cw{position:absolute;inset:0;background:#fff;color:#0e1014;font-family:Inter,sans-serif}
+.rg{display:inline-grid;grid-template-columns:repeat(2,9px);gap:2px;vertical-align:middle}.rg i{width:9px;height:9px;border-radius:3px;background:#0e1014}.rg i.o{border-radius:50%;background:#ff5924}
+.rg.lg{grid-template-columns:repeat(2,20px);gap:4px}.rg.lg i{width:20px;height:20px;border-radius:6px}
+.ap{opacity:0}.on .ap{animation:ap .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes ap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sg{margin-top:12px;padding:14px 16px;border-radius:16px;background:#f5f7f9}.sg b{display:block;font:600 15px Inter,sans-serif}.sg small{display:block;margin-top:4px;font:400 13px Inter,sans-serif;color:#748297}
+.ci{display:flex;align-items:center;gap:12px;height:58px;padding:0 8px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px #e5eaf2,0 8px 20px -12px rgba(14,16,20,.2)}
+.ci .pl{width:42px;height:42px;border-radius:50%;background:#f1f3f6;display:grid;place-items:center;font:400 24px Inter,sans-serif}
+.ci .tx{flex:1;font:400 17px Inter,sans-serif;color:#9aa3b2}.ci .snd{width:42px;height:42px;border-radius:50%;background:#e5eaf2;color:#fff;display:grid;place-items:center;font:600 20px Inter,sans-serif}
+.cw .hd{display:flex;justify-content:space-between;font:600 24px Inter,sans-serif}.cw .hd span{color:#748297;font-weight:400}
+.ub{margin:26px 0 0 auto;width:max-content;padding:14px 22px;border-radius:999px;background:#f1f3f6;font:400 22px Inter,sans-serif}
+.rh{display:flex;align-items:center;gap:10px;margin-top:18px;font:600 18px Inter,sans-serif}
+.think{position:absolute;left:44px;top:205px;font:500 20px Inter,sans-serif;background:linear-gradient(90deg,#9aa3b2 30%,#0e1014 50%,#9aa3b2 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+.on .think{animation:thk 1.4s 1.1s forwards,shm 1s linear infinite}
+@keyframes thk{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0}}@keyframes shm{to{background-position:-200% 0}}
+.rt{margin:10px 0 0;font:400 22px/1.5 Inter,sans-serif;max-width:700px}
+.w{opacity:0}.on .w{animation:ap .3s forwards;animation-delay:var(--d)}
+.pc{display:flex;gap:14px;margin-top:14px}
+.pd{width:210px;border-radius:16px;box-shadow:0 0 0 1.5px #eef1f5;overflow:hidden;padding-bottom:12px}
+.pd img{display:block;width:100%;height:104px;object-fit:cover}
+.ci.sm{height:50px;gap:8px}.ci.sm .pl,.ci.sm .snd{width:36px;height:36px}.ci.sm .tx{font-size:15px}
+.pd b{display:block;margin:10px 12px 0;font:600 14px/1.2 Inter,sans-serif}.pd small{display:block;margin:3px 12px 0;font:400 12px Inter,sans-serif;color:#748297}
+.pd .bt{display:block;margin:10px 12px 0;padding:9px 0;border-radius:10px;background:#0e1014;color:#fff;text-align:center;font:600 13px Inter,sans-serif}
+.on .pd .bt.pr{animation:prs .5s 6.6s forwards}@keyframes prs{50%{transform:scale(.94)}100%{background:#22a06b}}
+.lr{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f5f7f9;font:500 17px Inter,sans-serif}
+.rcp{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:#e8f6ef;color:#0b6b48}
+.rcp i{width:40px;height:40px;border-radius:50%;background:#22a06b;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.rcp b{display:block;font:600 19px Inter,sans-serif}.rcp small{display:block;margin-top:2px;font:500 14px Inter,sans-serif;opacity:.8}
 </style></head><body>
 <div id="st"><div class="tb"></div><div id="devs"></div></div>
 <script>
@@ -210,7 +240,37 @@ const WK=['Leyendo tu calendario','Aprendiendo de Mamá','Viendo 30 regalos','Ca
 const sWork=i=>{ const r=R(i), m=Math.min(r.w,r.h); return `<div class="lay" style="background:var(--ink)">${box(i,`
   <div class="orb" style="left:${r.w/2-m*.45}px;top:${r.h/2-m*.45}px;width:${m*.9}px;height:${m*.9}px;opacity:.9;animation-delay:${-i*2}s"></div>
   <div style="position:absolute;inset:0;display:grid;place-items:center"><div class="lp" style="position:relative;${r.ph?'height:58px;font-size:20px;padding:0 20px 0 12px;gap:10px':''}"><i style="${r.ph?'width:40px;height:26px':''}"></i>${r.ph&&!r.land?'Leyendo…':WK[i]}</div></div>`)}</div>`; };
-const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,s3,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),s8];
+/* Chat real de la web (individual): inicio en un celular, la conversación escribiéndose en el iPad, lo que sabe y el guardado en el otro */
+const RG='<span class="rg"><i></i><i></i><i></i><i class="o"></i></span>';
+const NERU='https://cdn.shopify.com/s/files/1/1481/4916/files/KKxLjr5jf6_600x.jpg?v=1714769404', DIAR='https://cdn.shopify.com/s/files/1/1481/4916/files/HvqaAJrWOY_600x.png?v=1744055312';
+const words=(t,d0,st)=>t.split(' ').map((w,j)=>`<span class="w" style="--d:${(d0+j*st).toFixed(2)}s">${w} </span>`).join('');
+const inp=(ph)=>`<div class="ci${ph?' sm':''}"><span class="pl">+</span><span class="tx">${ph?'Pregúntale…':'Pregúntale a Regi…'}</span><span class="snd">↑</span></div>`;
+const sChat=i=>{ const r=R(i);
+  if(i===0) return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:70px 18px 16px">
+    <div class="ap" style="--d:.2s">${RG.replace('class="rg"','class="rg lg"')}</div>
+    <div class="ap" style="--d:.4s;margin-top:18px;font:500 38px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">Hola,<br>Rodolfo.</div>
+    <div class="ap" style="--d:.55s;margin-top:8px;font:400 16px Inter,sans-serif;color:#748297">¿Para quién buscamos hoy?</div>
+    <div class="sg ap" style="--d:.8s"><b>Ideas para mi hermana</b><small>Según lo que sé de ella</small></div>
+    <div style="position:absolute;left:12px;right:12px;bottom:14px">${inp(1)}</div></div>`,'#fff')}</div>`;
+  if(i===1) return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:34px 44px">
+    <div class="hd"><b>Chat</b><span>×</span></div>
+    <div class="ub ap" style="--d:.4s">¿Qué le regalo a mi hermana?</div>
+    <div class="rh ap" style="--d:1s">${RG}<b>Regi</b></div>
+    <div class="think">Pensando…</div>
+    <p class="rt">${words('Tu hermana es Carla; le calza el Libro de las Preguntas de Neruda o el Diario de Gratitud, porque lee de noche y son regalos tranquilos para ese momento.',2.4,.075)}</p>
+    <div class="pc">
+      <div class="pd ap" style="--d:5.2s"><img src="${NERU}" alt=""><b>Libro De Las Preguntas De Neruda</b><small>Ediciones Liebre · $28.750</small><span class="bt">Guardar para Carla</span></div>
+      <div class="pd ap" style="--d:5.45s"><img src="${DIAR}" alt=""><b>Diario de Gratitud</b><small>LAFANTINA · $22.990</small><span class="bt pr">Guardar para Carla</span></div>
+    </div></div>`,'#fff')}</div>`;
+  if(i===2) return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:0">
+    <div style="height:300px;position:relative;overflow:hidden">${pjPortrait('Carla').replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:100%;height:100%" ')}</div>
+    <div style="padding:22px 26px"><div style="font:500 44px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">Carla</div><div style="margin-top:4px;font:400 17px Inter,sans-serif;color:#748297">Tu hermana · Cumpleaños 19 may</div>
+    <div class="k" style="position:static;margin-top:18px;font-size:13px;color:#748297">Lo que sé de ella</div>
+    <div class="lr">Lee antes de dormir</div><div class="lr">Lee de noche, como Mamá</div></div>
+    <div class="rcp ap" style="--d:7.2s"><i>✓</i><div><b>Guardado para Carla</b><small>Diario de Gratitud · Ver ficha</small></div></div></div>`,'#fff')}</div>`;
+  return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:0;display:grid;place-items:center;background:#f5f7f9"><div style="width:360px;margin-left:50px">${inp()}<div class="ap" style="--d:7.4s;margin-top:12px;text-align:center;font:500 15px Inter,sans-serif;color:#748297">Anotado en Personas › Carla</div></div></div>`,'#fff')}</div>`; };
+const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,s3,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),sChat];
+const DUR=SC.map(x=>x===sChat?11500:6500);
 const ART=i=>SC.map(x=>typeof x==='function'?x(i):x).join('');
 document.getElementById('devs').innerHTML=D.map((d,i)=>{
   const isl=d.k==='ph'?(d.w>d.h?`<span class="isl" style="left:22px;top:${d.h/2-40}px;width:24px;height:80px"></span>`:`<span class="isl" style="left:${d.w/2-45}px;top:22px;width:90px;height:24px"></span>`):'';
@@ -226,9 +286,9 @@ document.querySelectorAll('.dv').forEach((el,i)=>{ const d=D[i], ins=d.k==='ipad
 const arts=[...document.querySelectorAll('.art')]; let k=0;
 const show=(n,prev)=>arts.forEach(a=>{ const L=a.children; [...L].forEach((l,j)=>{ l.classList.toggle('out',j===prev); l.classList.toggle('on',j===n); }); });
 show(0,-1);
-let auto=setInterval(()=>{ const p=k; k=(k+1)%SC.length; show(k,p); setTimeout(()=>arts.forEach(a=>a.children[p].classList.remove('out')),1300); },6500);
+let auto=0; const step=()=>{ auto=setTimeout(()=>{ const p=k; k=(k+1)%SC.length; show(k,p); setTimeout(()=>arts.forEach(a=>a.children[p].classList.remove('out')),1300); step(); },DUR[k]); }; step();
 /* para revisar: ?e=3 fija una escena */
-const fe=new URLSearchParams(location.search).get('e'); if(fe!==null){ clearInterval(auto); show(+fe,-1); }
+const fe=new URLSearchParams(location.search).get('e'); if(fe!==null){ clearTimeout(auto); show(+fe,-1); }
 function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080), st=document.getElementById('st'); st.style.transform=`scale(${s}) translate(-50%,-50%)`; }
 addEventListener('resize',fit); fit();
 </script></body></html>
