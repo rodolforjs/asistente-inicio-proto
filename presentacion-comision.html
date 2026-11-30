@@ -1061,18 +1061,18 @@ code{font-family:'IBM Plex Mono',monospace}
   </svg>
   <span class="col m a" style="--i:2;left:120px">01 · Entra</span><span class="col m a" style="--i:2;left:680px">02 · Se organiza</span><span class="col m a" style="--i:2;left:1360px">03 · Sale: un regalo elegido</span>
   <div class="src">
-    <div class="a" style="--i:3"><b>De la persona</b><p>Sus personas y relación, fechas confirmadas, presupuesto, cuánto quiere involucrarse, aprobaciones.</p></div>
+    <div class="a" style="--i:3"><b>De la persona</b><p>Sus personas y relación, presupuesto, cuánto quiere involucrarse, aprobaciones.</p></div>
     <div class="a" style="--i:4"><b>Del sistema, con permiso</b><p>Calendario, correo, contactos, mensajes, redes, historial de compras.</p></div>
     <div class="a" style="--i:5"><b>De Creado</b><p>Catálogo, precio, stock, zonas y tiempos de despacho.</p></div>
   </div>
   <div class="core a" style="--i:4">
     <span class="tag">REGI</span>
     <div class="tabs"><em>Mi planner</em><em>Personas</em><em>Pedidos</em><em>Configuración</em></div>
-    <div class="ent"><span>Persona</span><i>1 : N</i><span>Ocasión</span><i>1 : N</i><span>Propuesta</span><i>→</i><span class="o">Producto de Creado</span></div>
+    <div class="ent"><span>Persona</span><i>1 : N</i><span>Ocasión</span><i>1 : N</i><span>Propuesta</span><i>→</i><span class="o">Producto</span></div>
   </div>
   <ol class="fun">
     <li class="a" style="--i:5;--w:440px"><span><b>Perfil de la persona</b><small>relación, gustos y presupuesto</small></span><em>+</em></li>
-    <li class="a" style="--i:6;--w:440px"><span><b>Catálogo de Creado</b><small>todo lo disponible</small></span><em>30</em></li>
+    <li class="a" style="--i:6;--w:440px"><span><b>Catálogo</b><small>Creado primero, abierto a otras marcas</small></span><em>30</em></li>
     <li class="a" style="--i:7;--w:400px"><span><b>Filtra</b><small>presupuesto · stock · llega a tiempo · no repetido</small></span><em>8</em></li>
     <li class="a" style="--i:8;--w:350px"><span><b>Ordena</b><small>afinidad · sentido · oportunidad</small></span><em>3</em></li>
     <li class="a o" style="--i:9;--w:300px"><span><b>Propone</b><small>con su porqué</small></span><em>1</em></li>
@@ -1098,7 +1098,7 @@ code{font-family:'IBM Plex Mono',monospace}
   <div class="cols">
     <div class="col a" style="--i:1"><h3>Entradas</h3>
       <div class="in"><b>Tus apps, con permiso</b><span>Calendario, correo, contactos, WhatsApp y redes</span></div>
-      <div class="in"><b>Catálogo de Creado</b><span>Productos, precios y stock disponible</span></div>
+      <div class="in"><b>Catálogo</b><span>Creado primero, abierto a otras marcas; precio y stock</span></div>
       <div class="in"><b>Despacho</b><span>Zonas y cuánto tarda en llegar</span></div>
       <div class="in"><b>Historial</b><span>Lo que ya regalaste y lo que aprobaste o cambiaste</span></div>
     </div>
@@ -1119,14 +1119,14 @@ code{font-family:'IBM Plex Mono',monospace}
     <h3>Curador</h3>
     <div class="g">
       <span class="m">Rol</span><span>Cruza a la persona con el catálogo y propone el regalo para una ocasión.</span>
-      <span class="m">Reglas</span><ul><li>Solo productos del catálogo de Creado.</li><li>Respeta el presupuesto o tope de la ocasión.</li><li>Justifica cada propuesta con lo que sabe de la persona.</li><li>Considera stock y tiempo de despacho a la fecha.</li></ul>
+      <span class="m">Reglas</span><ul><li>Prioriza el catálogo de Creado; abierto a otras marcas.</li><li>Respeta el presupuesto o tope de la ocasión.</li><li>Justifica cada propuesta con lo que sabe de la persona.</li><li>Considera stock y tiempo de despacho a la fecha.</li></ul>
       <span class="m">Restricciones</span><ul><li>No repite regalos ya dados a esa persona.</li><li>No inventa datos: si falta información, pregunta.</li></ul>
       <span class="m">Salida</span><code>{ persona, ocasión, opciones: [1–3], elegida, porqué, llega_antes_de }</code>
     </div>
   </div>
   <div class="rest">
-    <div class="ra a" style="--i:2;--c:var(--b)"><i>1</i><b>Ingesta</b><span>No lee lo que la persona excluyó.</span></div>
-    <div class="ra a" style="--i:3;--c:var(--p)"><i>2</i><b>Detector de ocasiones</b><span>No asume fechas sin evidencia; pide confirmación.</span></div>
+    <div class="ra a" style="--i:2;--c:var(--b)"><i>1</i><b>Ingesta</b><span>Solo lee las apps que tú conectas y se salta lo que marques como privado.</span></div>
+    <div class="ra a" style="--i:3;--c:var(--p)"><i>2</i><b>Detector de ocasiones</b><span>Toma las fechas de tus apps y las agrega solo, sin pedir confirmación.</span></div>
     <div class="ra a" style="--i:4;--c:#22291f"><i>3</i><b>Perfilador</b><span>Solo usa señales trazables y marca el nivel de certeza.</span></div>
     <div class="ra a" style="--i:5;--c:var(--r)"><i>5</i><b>Planificador</b><span>Respeta lo que apruebas y decide cuándo notificar.</span></div>
     <div class="ra a" style="--i:6;--c:var(--r)"><i>6</i><b>Mensajero</b><span>Elige canal y momento, sin interrumpir horarios bloqueados.</span></div>
