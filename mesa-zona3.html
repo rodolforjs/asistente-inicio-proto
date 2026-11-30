@@ -269,7 +269,7 @@ const sChat=i=>{ const r=R(i);
     <div class="lr">Lee antes de dormir</div><div class="lr">Lee de noche, como Mamá</div></div>
     <div class="rcp ap" style="--d:7.2s"><i>✓</i><div><b>Guardado para Carla</b><small>Diario de Gratitud · Ver ficha</small></div></div></div>`,'#fff')}</div>`;
   return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:0;display:grid;place-items:center;background:#f5f7f9"><div style="width:360px;margin-left:50px">${inp()}<div class="ap" style="--d:7.4s;margin-top:12px;text-align:center;font:500 15px Inter,sans-serif;color:#748297">Anotado en Personas › Carla</div></div></div>`,'#fff')}</div>`; };
-const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,s3,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),sChat];
+const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),sChat];
 const DUR=SC.map(x=>x===sChat?11500:6500);
 const ART=i=>SC.map(x=>typeof x==='function'?x(i):x).join('');
 document.getElementById('devs').innerHTML=D.map((d,i)=>{
