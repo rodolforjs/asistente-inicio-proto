@@ -9,7 +9,7 @@
 :root{--ink:#0e1014;--crema:#fffdf8;--nar:#ff5924;--coral:#ee7a50;--hoja:#8dc67f;--sol:#f8ee6a;--rosa:#f3b3a8;--verde:#22a06b}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:Inter,sans-serif}
-#st{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#st{position:absolute;left:50%;top:50%;width:1200px;height:1560px;transform-origin:0 0}
 .tb{position:absolute;inset:0;background:radial-gradient(1400px 900px at 45% 40%,#f3f2ee,#e3e1db 70%,#d9d6cf)}
 .tb::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .25 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .dv{position:absolute;background:#121212;box-shadow:0 2px 0 #2a2a2a inset,0 30px 50px -18px rgba(40,35,25,.45),0 6px 14px rgba(40,35,25,.18)}
@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 .ph{border-radius:40px}.ph .sc{inset:11px;border-radius:30px}
 .ph .isl{position:absolute;z-index:9;background:#000;border-radius:12px}
 .sc::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%)}
-.art{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.art{position:absolute;left:0;top:0;width:1200px;height:1560px}
 /* barrida: la escena nueva entra de izquierda a derecha cruzando todas las pantallas */
 .lay{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);z-index:0}
 .lay.out{clip-path:inset(0);z-index:1}
@@ -157,13 +157,13 @@ const PORT = {
 const TILT = {'Abuela Rosa':-7,'Andrés':6,'Carla':-5,'Emilia':9,'Familia Soto':-4,'Mamá':7,'Papá':-8,'Pareja':5,'Sofi y Nico':-3,'Tío Jorge':7,'Amigo secreto':-9,'Navidad':6};
 return (n,cls='') => { const x=PORT[n], a=TILT[n]||0; return `<svg class="pt ${cls}" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${x?x.bg:'#e5eaf2'}"/><g transform="translate(100 208) rotate(${a}) scale(1.03) translate(-100 -200)" fill="none" stroke="${PJ_INK}" stroke-width="3.300" stroke-linecap="round" stroke-linejoin="round">${x?x.d:''}</g></svg>`; };
 })();
-/* dispositivos sobre la mesa (coordenadas de la escena 1920x1080): un iPad arriba y cuatro celulares abajo */
+/* dispositivos sobre la mesa (coordenadas de la escena 1200x1560): un iPad arriba y cuatro celulares abajo en 2x2 */
 const D=[
-  {k:'ipad',x:590, y:30,  w:740,h:534, r:0},
-  {k:'ph',  x:440, y:604, w:212,h:440, r:0},
-  {k:'ph',  x:716, y:604, w:212,h:440, r:0},
-  {k:'ph',  x:992, y:604, w:212,h:440, r:0},
-  {k:'ph',  x:1268,y:604, w:212,h:440, r:0},
+  {k:'ipad',x:230, y:30,  w:740,h:534, r:0},
+  {k:'ph',  x:328, y:604, w:212,h:440, r:0},
+  {k:'ph',  x:660, y:604, w:212,h:440, r:0},
+  {k:'ph',  x:328, y:1084,w:212,h:440, r:0},
+  {k:'ph',  x:660, y:1084,w:212,h:440, r:0},
 ];
 const G='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg>';
 const GIFT=(s,c='#fff')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg>`;
@@ -184,7 +184,7 @@ const s1=i=>{ if(i===0) return L('var(--ink)',box(0,`
 
 /* 2,6 · una persona: el personaje cruza el iPad y baja a los celulares; fecha, ficha y lo que aprendí en los celulares */
 const P=(n,bg,num,mes,fact,tc)=>i=>{
-  const sh=pjPortrait(n).replace('<svg ','<svg class="big" style="left:560px;top:20px;width:800px;height:800px" ');
+  const sh=pjPortrait(n).replace('<svg ','<svg class="big" style="left:150px;top:-30px;width:900px;height:900px" ');
   const ov=[ '',
     box(1,`<div class="T" style="left:14px;top:40px;font-size:150px;color:${tc}">${num}</div><div class="T" style="left:18px;top:190px;font-size:70px;color:${tc}">${mes}</div>`,bg),
     '',
@@ -282,6 +282,6 @@ show(0,-1);
 let auto=0; const step=()=>{ auto=setTimeout(()=>{ const p=k; k=(k+1)%SC.length; show(k,p); setTimeout(()=>arts.forEach(a=>a.children[p].classList.remove('out')),1300); step(); },DUR[k]); }; step();
 /* para revisar: ?e=3 fija una escena */
 const fe=new URLSearchParams(location.search).get('e'); if(fe!==null){ clearTimeout(auto); show(+fe,-1); }
-function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080), st=document.getElementById('st'); st.style.transform=`scale(${s}) translate(-50%,-50%)`; }
+function fit(){ const s=Math.min(innerWidth/1200,innerHeight/1560), st=document.getElementById('st'); st.style.transform=`scale(${s}) translate(-50%,-50%)`; }
 addEventListener('resize',fit); fit();
 </script></body></html>
