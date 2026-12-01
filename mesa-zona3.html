@@ -80,6 +80,16 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 .pn{position:absolute;left:16px;bottom:16px;padding:8px 16px;border-radius:999px;background:var(--crema);font:600 22px 'Inter Tight',sans-serif;color:var(--ink)}
 @keyframes lpf{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 
+/* Regi pensando */
+.tl{aspect-ratio:1;border-radius:12px;background:#ece8e0 center/cover;opacity:1}
+.on .tl{animation:tlo .5s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(1.3s + var(--l)*1s)}
+.on .tl[style*="--l:3"]{animation:tlw .6s cubic-bezier(.2,.8,.2,1) 4.1s forwards}
+@keyframes tlo{to{opacity:.12;transform:scale(.9)}}
+@keyframes tlw{to{box-shadow:0 0 0 4px #ff5924;transform:scale(1.08)}}
+.stp{opacity:0}.on .stp{animation:stp 1s steps(1) forwards;animation-delay:calc(.3s + var(--q)*1s)}
+.on .stp[style*="--q:3"]{animation:stpL .1s steps(1) 3.3s forwards}
+@keyframes stp{0%{opacity:1}99%{opacity:1}100%{opacity:0}}@keyframes stpL{to{opacity:1}}
+.src{opacity:0}.on .src{animation:ap .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.9s + var(--q)*.6s)}
 /* chat */
 .cw{position:absolute;inset:0;background:#fff;color:#0e1014;font-family:Inter,sans-serif}
 .rg{display:inline-grid;grid-template-columns:repeat(2,9px);gap:2px;vertical-align:middle}.rg i{width:9px;height:9px;border-radius:3px;background:#0e1014}.rg i.o{border-radius:50%;background:#ff5924}
@@ -191,6 +201,13 @@ const GIFT=(s,c='#fff')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fi
 const R=i=>{ const d=D[i], ins=d.k==='ipad'?22:11; return {x:d.x+ins,y:d.y+ins,w:d.w-2*ins,h:d.h-2*ins,ph:d.k==='ph',land:d.w>d.h}; };
 const box=(i,html,bg)=>{ const r=R(i); return `<div style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;overflow:hidden;background:${bg||'transparent'}"><div class="bi">${html}</div></div>`; };
 const fill=n=>pjPortrait(n).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:100%;height:100%" ');
+/* personaje entero dentro de su caja, apoyado abajo; el fondo de la caja es el color del personaje */
+const pbg=n=>(pjPortrait(n).match(/<rect width="200" height="200" fill="([^"]+)"/)||[])[1]||'#e5eaf2';
+const whole=n=>pjPortrait(n).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMax meet" style="left:0;top:0;width:100%;height:100%" ');
+const LOGO={cal:'https://www.gstatic.com/images/branding/product/2x/calendar_2020q4_48dp.png',mail:'https://www.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png',con:'https://www.gstatic.com/images/branding/product/2x/contacts_2022_48dp.png',wa:'https://cdn.simpleicons.org/whatsapp/25D366',ig:'https://cdn.simpleicons.org/instagram/E4405F'};
+const PR={historia:['Mamá ¿Cuál es tu Historia?','MamaMia · $29.990','https://cdn.shopify.com/s/files/1/1481/4916/files/mamacualestuhistoria_600x.png?v=1773247306'],
+  gratitud:['Diario de Gratitud','LAFANTINA · $22.990','https://cdn.shopify.com/s/files/1/1481/4916/files/HvqaAJrWOY_600x.png?v=1744055312'],
+  zorro:['Mochila Zorro Culpeo','GARUGA · $17.990','https://cdn.shopify.com/s/files/1/1481/4916/products/Captura_de_Pantalla_2019-11-18_a_la_s_09.06.33_600x.png?v=1749502616']};
 const L=(bg,html)=>`<div class="lay" style="background:${bg}">${html}</div>`;
 
 /* 1 · Regi: la marca en el iPad, la frase repartida en los celulares */
@@ -203,19 +220,31 @@ const s1=i=>{ if(i===0) return L('var(--ink)',box(0,`
   return L('var(--ink)',box(i,t?`<div class="T" style="left:${R(i).land?56:18}px;bottom:${R(i).land?30:34}px;font-size:54px;line-height:.9;letter-spacing:-.05em;color:${c};white-space:normal;width:160px">${t}</div>`
     :`<div style="position:absolute;inset:0;display:grid;place-items:center">${GIFT(110)}</div>`,bg)); };
 
-/* 2,6 · una persona: el personaje cruza el iPad y baja a los celulares; fecha, ficha y lo que aprendí en los celulares */
-const P=(n,bg,num,mes,fact,tc)=>i=>{
-  const sh=pjPortrait(n).replace('<svg ','<svg class="big" style="left:-170px;top:20px;width:1000px;height:1000px" ');
-  const ov=[ '',
+/* 2,6 · una persona: el personaje entero en el iPad con su nombre; fecha, quién es, la idea y lo que aprendí en los celulares */
+const P=(n,bg,num,mes,fact,tc,rel,src,idea)=>i=>{
+  const [it,is,iu]=PR[idea];
+  const ov=[
+    box(0,`<div class="k" style="left:44px;top:46px;font-size:15px;color:${tc};opacity:.6">Tu gente</div>
+      <div class="T" style="left:38px;top:80px;font-size:110px;color:${tc}">${n}</div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:560px">${whole(n)}</div>`,bg),
     box(1,`<div class="T" style="left:14px;top:40px;font-size:150px;color:${tc}">${num}</div><div class="T" style="left:18px;top:190px;font-size:70px;color:${tc}">${mes}</div>`,bg),
-    '',
-    box(3,`<div class="card" style="left:14px;right:14px;bottom:26px;padding:16px 16px 18px;border-radius:22px"><div class="k" style="position:static;font-size:11px;color:rgba(14,16,20,.5)">Tu gente</div><div style="margin-top:6px;font:600 30px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">${n}</div></div>`),
-    box(4,`<div class="nt" style="left:10px;right:10px;bottom:18px;padding:14px 16px;border-radius:22px"><small style="font-size:13px"><i>${G}</i>Lo que aprendí</small><b style="font-size:21px">${fact}</b></div>`)][i];
-  return L(bg,sh+ov); };
+    box(2,`<div style="position:absolute;inset:0;display:flex;align-items:center;gap:18px;padding:0 26px 0 64px">
+      <img src="${LOGO[src]}" alt="" style="width:56px;height:56px;padding:9px;border-radius:16px;background:#fff">
+      <div><div class="T" style="position:static;font-size:46px;line-height:.95;color:${tc}">${rel}</div><div style="margin-top:8px;font:500 15px Inter,sans-serif;color:${tc};opacity:.7">Lo sé por ${src==='con'?'Contactos':'WhatsApp'}</div></div></div>`,bg),
+    box(3,`<div class="card" style="left:12px;right:12px;bottom:22px;overflow:hidden;border-radius:22px">
+      <img src="${iu}" alt="" style="display:block;width:100%;height:170px;object-fit:cover">
+      <div style="padding:12px 14px 16px"><div class="k" style="position:static;font-size:10px;letter-spacing:.14em;color:rgba(14,16,20,.5)">Ya tengo una idea</div>
+      <div style="margin-top:6px;font:600 19px/1.1 'Inter Tight',sans-serif;letter-spacing:-.01em">${it}</div><div style="margin-top:4px;font:500 12px Inter,sans-serif;color:#748297">${is}</div></div></div>`,bg),
+    box(4,`<div class="nt" style="left:10px;right:10px;bottom:18px;padding:14px 16px;border-radius:22px"><small style="font-size:13px"><i>${G}</i>Lo que aprendí</small><b style="font-size:21px">${fact}</b></div>`,bg)][i];
+  return L(bg,ov); };
 
 /* Tu gente: un personaje distinto en cada pantalla */
 const GENTE=['Abuela Rosa','Papá','Pareja','Andrés','Tío Jorge'];
-const sGente=i=>L('var(--ink)',box(i,`${fill(GENTE[i])}<div class="pn">${GENTE[i]}</div>`));
+const sGente=i=>{ const r=R(i), n=GENTE[i];
+  const nm=r.land?`<div class="T" style="left:62px;top:28px;font-size:46px;color:var(--ink);white-space:normal;width:170px;line-height:.9">${n}</div>`
+    :`<div class="T" style="left:${r.ph?16:38}px;top:${r.ph?62:40}px;font-size:${r.ph?44:104}px;line-height:.9;color:var(--ink);white-space:normal;width:${r.w-30}px">${n}</div>`;
+  const pic=r.land?`<div style="position:absolute;right:0;top:0;bottom:0;width:230px">${whole(n)}</div>`:whole(n);
+  return L('var(--ink)',box(i,pic+nm,pbg(n))); };
 
 /* Te aviso: la fecha en el iPad, cuatro momentos en los celulares (pantallas bloqueadas) */
 const AV=[['14 días','Cumpleaños de Mamá en 14 días.','Ya tengo una idea para ella.','var(--coral)','var(--ink)'],
@@ -223,11 +252,18 @@ const AV=[['14 días','Cumpleaños de Mamá en 14 días.','Ya tengo una idea par
           ['2 días','Si lo apruebas hoy, llega a tiempo.','Un toque y queda listo.','var(--sol)','var(--ink)'],
           ['Día D','Hoy es el cumple de Mamá.','Ya va en camino.','var(--rosa)','var(--ink)']];
 const sAvisos=i=>{
-  if(i===0) return L('var(--ink)',box(0,`<div style="position:absolute;left:0;top:0;width:100%;height:340px">${fill('Mamá')}</div>
-    <div class="k" style="left:40px;top:380px;font-size:15px;color:rgba(255,253,248,.55)">Cumpleaños de Mamá</div>
-    <div class="T" style="left:32px;top:418px;font-size:180px;color:var(--crema)">14</div>
-    <div class="T" style="left:40px;top:574px;font-size:80px;color:var(--crema)">marzo</div>
-    <div style="position:absolute;left:40px;bottom:36px;display:flex;gap:10px">${AV.map((a,q)=>`<span class="chip" style="--k:${q+1};padding:8px 14px;border-radius:999px;background:${a[3]==='var(--ink)'?'var(--crema)':a[3]};font:600 16px Inter,sans-serif;color:var(--ink)">${a[0]}</span>`).join('')}</div>`,'var(--ink)'));
+  if(i===0){ const TX=['Te aviso. Ya tengo una idea.','Te dejo la propuesta.','Último día para que llegue.','Ya va en camino.'];
+    return L('var(--ink)',box(0,`
+    <div style="position:absolute;left:40px;top:40px;width:124px;height:124px;border-radius:30px;overflow:hidden;background:${pbg('Mamá')}">${whole('Mamá')}</div>
+    <div class="k" style="left:190px;top:66px;font-size:15px;color:rgba(255,253,248,.55)">Cumpleaños de</div>
+    <div class="T" style="left:186px;top:96px;font-size:66px;color:var(--crema)">Mamá</div>
+    <div class="T" style="left:30px;top:210px;font-size:230px;color:var(--crema)">14</div>
+    <div class="T" style="left:296px;top:322px;font-size:90px;color:var(--crema)">marzo</div>
+    <div style="position:absolute;left:62px;top:500px;width:2px;height:192px;background:rgba(255,253,248,.16)"></div>
+    ${AV.map((a,q)=>`<div class="chip" style="--k:${q+1};position:absolute;left:40px;top:${477+q*64}px;display:flex;align-items:center;gap:20px">
+      <span style="width:46px;height:46px;border-radius:50%;background:${a[3]==='var(--ink)'?'var(--crema)':a[3]};box-shadow:0 0 0 6px var(--ink)"></span>
+      <span style="width:112px;font:600 26px 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--crema)">${a[0]}</span>
+      <span style="font:500 19px Inter,sans-serif;color:rgba(255,253,248,.7)">${TX[q]}</span></div>`).join('')}`,'var(--ink)')); }
   const [t,b,s2,bg,tc]=AV[i-1];
   if(R(i).land) return L('var(--ink)',box(i,`
     <div class="T" style="left:54px;top:50%;transform:translateY(-50%);font-size:60px;line-height:.85;color:${tc};white-space:normal;width:120px">${t.replace(' ','<br>')}</div>
@@ -247,11 +283,27 @@ const s4=i=>{
   const cs=CARDS.slice(((i-1)*3)%CARDS.length).concat(CARDS,CARDS);
   return L('var(--sol)',box(i,`<div style="position:absolute;left:9px;top:0;transform:scale(.574);transform-origin:0 0"><div class="col" style="left:0;animation-delay:${-(i-1)*7}s;${i%2?'':'animation-direction:reverse'}">${cs.slice(0,14).map((c,j)=>dc(c,30+j*400,0)).join('')}</div></div>`,'var(--sol)')); };
 
-/* Regi trabajando: cada pantalla con su propio orbe y su estado */
-const WK=['Leyendo tu calendario','Leyendo…','Aprendiendo…','Comparando…','Al día'];
-const sWork=i=>{ const r=R(i), m=Math.min(r.w,r.h); return L('var(--ink)',box(i,`
-  <div class="orb" style="left:${r.w/2-m*.45}px;top:${r.h/2-m*.45}px;width:${m*.9}px;height:${m*.9}px;opacity:.9;animation-delay:${-i*2}s"></div>
-  <div style="position:absolute;inset:0;display:grid;place-items:center"><div class="lp" style="position:relative;${r.ph?'height:52px;font-size:17px;padding:0 16px 0 10px;gap:9px':''}"><i style="${r.ph?'width:34px;height:24px':''}"></i>${WK[i]}</div></div>`)); };
+/* Regi pensando: el iPad descarta como en la web (30 > 8 > 3 > 1); los celulares son las fuentes y, al final, el elegido */
+const POOL=['https://cdn.shopify.com/s/files/1/1481/4916/products/Captura_de_Pantalla_2019-11-18_a_la_s_09.06.33_600x.png?v=1749502616','https://cdn.shopify.com/s/files/1/1481/4916/files/WhatsAppImage2026-08-25at15.44.06_5_600x.jpg?v=1787687597','https://cdn.shopify.com/s/files/1/1481/4916/products/36dyXgfqHn_600x.jpg?v=1749502248','https://cdn.shopify.com/s/files/1/1481/4916/products/y1HkNdlPxP_600x.jpg?v=1749502261','https://cdn.shopify.com/s/files/1/1481/4916/files/hf_20260826_201432_0ac48f4a-c0e8-4609-a11b-4dbb979884f8copy_600x.jpg?v=1791400905','https://cdn.shopify.com/s/files/1/1481/4916/products/JUv4OH4diw_600x.jpg?v=1701118558','https://cdn.shopify.com/s/files/1/1481/4916/files/Disenosintitulo_5_600x.webp?v=1785431345','https://cdn.shopify.com/s/files/1/1481/4916/products/tKFvLH5YUh_600x.jpg?v=1749502459','https://cdn.shopify.com/s/files/1/1481/4916/files/KKxLjr5jf6_600x.jpg?v=1714769404','https://cdn.shopify.com/s/files/1/1481/4916/products/AX11vEKQnm_600x.jpg?v=1701682759','https://cdn.shopify.com/s/files/1/1481/4916/files/r2L9Hkc8kO_600x.jpg?v=1742827936','https://cdn.shopify.com/s/files/1/1481/4916/products/2VkRwsY3N8_600x.jpg?v=1684182866'];
+/* nivel de cada casilla: 0 sale primero, 1 queda entre las 8, 2 entre las 3 finalistas, 3 el elegido */
+const LV=(()=>{ const l=Array(30).fill(0); [3,8,10,14,17,20,25,27].forEach(j=>l[j]=1); [8,17,25].forEach(j=>l[j]=2); l[17]=3; return l; })();
+const STEPS=[[30,'regalos revisados'],[8,'con sentido para él'],[3,'finalistas'],[1,'elegido']];
+const SRC=[['cal','Calendar','Cumple de Andrés','2 de abril · tu hermano'],['mail','Gmail','“Ya tengo botella,','me falta una mochila”'],['wa','WhatsApp','Anda en bici','a todos lados']];
+const sThink=i=>{
+  if(i===0) return L('var(--crema)',box(0,`
+    <div class="k" style="left:40px;top:42px;font-size:15px;color:rgba(14,16,20,.5)">Pensando en Andrés</div>
+    ${STEPS.map(([n,t],q)=>`<div class="stp" style="--q:${q};position:absolute;left:34px;top:76px"><div class="T" style="position:static;font-size:170px;color:var(--ink)">${n}</div><div style="margin:12px 0 0 6px;font:500 24px Inter,sans-serif;color:#5b6472">${t}</div></div>`).join('')}
+    <div style="position:absolute;left:36px;right:36px;top:330px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+      ${LV.map((l,j)=>`<span class="tl" style="--l:${l};background-image:url('${(l===3?POOL[0]:POOL[(j*5)%POOL.length===0?1:(j*5)%POOL.length])}')"></span>`).join('')}</div>`,'var(--crema)'));
+  if(i===4){ const [t,s2,u]=PR.zorro; return L('var(--crema)',box(4,`<div class="cw" style="background:var(--crema);padding:56px 14px 16px">
+    <div class="ap" style="--d:4.4s"><img src="${u}" alt="" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:18px"></div>
+    <div class="ap k" style="--d:4.55s;position:static;margin-top:16px;font-size:11px;color:#748297">Te elegí este</div>
+    <div class="ap" style="--d:4.6s;margin-top:6px;font:600 24px/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em">${t}</div>
+    <div class="ap" style="--d:4.7s;margin-top:6px;font:500 13px Inter,sans-serif;color:#748297">${s2}</div></div>`,'var(--crema)')); }
+  const [lg,app,a1,a2]=SRC[i-1], r=R(i);
+  return L('var(--crema)',box(i,`<div class="src" style="--q:${i-1};position:absolute;${r.land?'left:64px;right:20px;top:50%;transform:translateY(-50%)':'left:14px;right:14px;top:50%;transform:translateY(-50%)'}">
+    <div style="display:flex;align-items:center;gap:10px"><img src="${LOGO[lg]}" alt="" style="width:34px;height:34px;padding:5px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #e6e3dc"><span style="font:600 15px Inter,sans-serif;color:#5b6472">${app}</span></div>
+    <div style="margin-top:14px;font:600 ${r.land?24:28}px/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--ink)">${a1}<br><span style="color:#5b6472">${a2}</span></div></div>`,'var(--crema)')); };
 
 /* Chat real de la web (individual): la conversación en el iPad; inicio, ficha, guardado y anotado en los celulares */
 const RG='<span class="rg"><i></i><i></i><i></i><i class="o"></i></span>';
@@ -286,7 +338,7 @@ const sChat=i=>{
     <div class="ap" style="--d:7.2s;margin-top:14px;font:600 28px/1 'Inter Tight',sans-serif;letter-spacing:-.02em">Guardado para Carla</div>
     <div class="ap" style="--d:7.3s;margin-top:8px;font:500 14px Inter,sans-serif;opacity:.8">Diario de Gratitud · Cumple 19 may</div></div>`,'#fff'));
   return L('var(--ink)',box(2,`<div class="cw" style="padding:0 10px;display:grid;place-items:center;align-content:center;background:#f5f7f9"><div style="width:168px">${inp(1)}</div><div class="ap" style="--d:7.4s;margin-top:12px;text-align:center;font:500 14px/1.35 Inter,sans-serif;color:#748297">Anotado en<br>Personas › Carla</div></div>`,'#fff')); };
-const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),sChat];
+const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--ink)','Tu mamá','con','historia'),sGente,sAvisos,s4,sThink,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)','Tu hermana','con','gratitud'),sChat];
 const DUR=SC.map(x=>x===sChat?11500:6500);
 const STEP=.22;
 const ART=i=>SC.map(x=>typeof x==='function'?x(i):x).join('');
