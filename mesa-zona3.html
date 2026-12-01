@@ -94,6 +94,9 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 .pd .bt{display:block;margin:10px 12px 0;padding:9px 0;border-radius:10px;background:#0e1014;color:#fff;text-align:center;font:600 13px Inter,sans-serif}
 .on .pd .bt.pr{animation:prs .5s 6.6s forwards}@keyframes prs{50%{transform:scale(.94)}100%{background:#22a06b}}
 .lr{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f5f7f9;font:500 17px Inter,sans-serif}
+.pc.h .pd{display:grid;grid-template-columns:92px 1fr;grid-template-rows:auto auto 1fr;width:307px;padding:0}
+.pc.h .pd img{grid-row:1/4;height:100%;min-height:120px}
+.pc.h .pd b,.pc.h .pd small,.pc.h .pd .bt{grid-column:2}.pc.h .pd .bt{margin:8px 12px 12px;align-self:end}
 .rcp{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:#e8f6ef;color:#0b6b48}
 .rcp i{width:40px;height:40px;border-radius:50%;background:#22a06b;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
 .rcp b{display:block;font:600 19px Inter,sans-serif}.rcp small{display:block;margin-top:2px;font:500 14px Inter,sans-serif;opacity:.8}
@@ -154,121 +157,111 @@ const PORT = {
 const TILT = {'Abuela Rosa':-7,'Andrés':6,'Carla':-5,'Emilia':9,'Familia Soto':-4,'Mamá':7,'Papá':-8,'Pareja':5,'Sofi y Nico':-3,'Tío Jorge':7,'Amigo secreto':-9,'Navidad':6};
 return (n,cls='') => { const x=PORT[n], a=TILT[n]||0; return `<svg class="pt ${cls}" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${x?x.bg:'#e5eaf2'}"/><g transform="translate(100 208) rotate(${a}) scale(1.03) translate(-100 -200)" fill="none" stroke="${PJ_INK}" stroke-width="3.300" stroke-linecap="round" stroke-linejoin="round">${x?x.d:''}</g></svg>`; };
 })();
-/* dispositivos sobre la mesa (coordenadas de la escena 1920x1080) */
+/* dispositivos sobre la mesa (coordenadas de la escena 1920x1080): un iPad arriba y cuatro celulares abajo */
 const D=[
-  {k:'ph', x:150, y:250, w:230,h:480, r:0},
-  {k:'ipad',x:420, y:150, w:820,h:610, r:0},
-  {k:'ipad',x:1290,y:90,  w:480,h:640, r:0},
-  {k:'ph', x:1290,y:790, w:480,h:225, r:0},
+  {k:'ipad',x:590, y:30,  w:740,h:534, r:0},
+  {k:'ph',  x:440, y:604, w:212,h:440, r:0},
+  {k:'ph',  x:716, y:604, w:212,h:440, r:0},
+  {k:'ph',  x:992, y:604, w:212,h:440, r:0},
+  {k:'ph',  x:1268,y:604, w:212,h:440, r:0},
 ];
 const G='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg>';
-const big=n=>pjPortrait(n).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:-170px;top:-540px;width:1700px;height:1700px" ');
-
-/* 1 · Regi: la marca cortada entre pantallas */
-const s1=`<div class="lay" style="background:var(--ink)">
-  <div class="T" style="left:170px;top:250px;font-size:620px;color:var(--crema)">Regi</div>
-  <div style="position:absolute;left:1430px;top:170px;width:260px;height:260px;border-radius:70px;background:var(--nar);display:grid;place-items:center"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg></div>
-  <div class="k" style="left:1340px;top:520px;color:rgba(255,253,248,.55)">Creado en Chile</div>
-  <div class="T" style="left:1340px;top:560px;font-size:76px;line-height:.95;letter-spacing:-.04em;color:var(--crema);white-space:normal;width:400px">Tu planner de regalos.</div>
-  <div class="T" style="left:1350px;top:835px;font-size:54px;line-height:.95;letter-spacing:-.04em;color:var(--nar);white-space:normal;width:400px">Juntos no se nos pasa nada.</div>
-</div>`;
-
-/* 2,5,7 · una persona: personaje gigante + su fecha en tipo grande + lo que aprendí */
-const P=(n,bg,num,mes,fact,tc)=>`<div class="lay" style="background:${bg}">${big(n)}
-  <div class="T" style="left:1330px;top:120px;font-size:420px;color:${tc}">${num}</div>
-  <div class="T" style="left:1345px;top:470px;font-size:150px;color:${tc}">${mes}</div>
-  <div class="card" style="left:170px;top:520px;width:190px;padding:20px 20px 22px"><div class="k" style="position:static;font-size:13px;color:rgba(14,16,20,.5)">Tu gente</div><div style="margin-top:8px;font:600 40px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">${n}</div></div>
-  <div class="nt" style="left:1360px;top:830px;width:390px"><small><i>${G}</i>Regi · lo que aprendí</small><b>${fact}</b></div>
-</div>`;
-
-/* 3 · Te aviso con tiempo: bandas de texto que corren */
-const W=['14 días antes','7 días','2 días','Día D'];
-const row=(t,cls,col)=>`<div class="band ${cls}" style="color:${col}">${Array(4).fill(W.map(w=>`<span${t?' class="st'+(t==='c'?' c':'')+'"':''}>${w}</span><span>✦</span>`).join('')).join('')}</div>`;
-const s3=`<div class="lay" style="background:var(--coral)"><div class="bands">
-  ${row('', '', 'var(--ink)')}${row('c','r','var(--ink)')}${row('','', 'var(--crema)')}${row('c','r','var(--ink)')}${row('','', 'var(--ink)')}${row('c','r','var(--ink)')}${row('','', 'var(--crema)')}</div></div>`;
-
-/* 4 · Tu año: 12 fechas que encontré solo */
-const CARDS=[['14','MAR','Mamá','Cumpleaños','#ff7a45','#ff4d1f'],['2','ABR','Andrés','Cumpleaños','#5fd3b0','#22b38a'],['19','MAY','Carla','Cumpleaños','#ff8fbf','#f0559a'],['21','JUN','Papá','Día del Padre','#6f8cff','#3d5bf0'],['3','AGO','Abuela Rosa','Cumpleaños','#ffd25e','#f7b500'],['22','AGO','Familia Soto','Bautizo','#b9b4ff','#7f7af0'],['12','SEP','Pareja','Aniversario','#e09bff','#b05cf0'],['9','OCT','Tío Jorge','Cumpleaños','#a78bfa','#7c4dff'],['18','NOV','Amigo secreto','Oficina','#ff9a5c','#ff5924'],['24','DIC','Navidad','Familia','#8dd67f','#4fae55']];
-const dc=(c,y,x)=>`<div class="dc" style="left:${x}px;top:${y}px;background:linear-gradient(160deg,${c[4]},${c[5]})"><span class="mo">${c[1]}</span><b>${c[0]}</b><div class="ft"><strong>${c[2]}</strong><small>${c[3].toUpperCase()}</small></div></div>`;
-const s4=`<div class="lay" style="background:var(--sol)">
-  <div class="yr" style="left:180px;top:330px">${Array.from({length:12},(_,i)=>`<i class="${[2,3,4,5,7,7,8,9,10,11].includes(i)?'o':''}"></i>`).join('')}</div>
-  <div class="T" style="left:450px;top:140px;font-size:640px;color:var(--ink)">12</div>
-  <div class="T" style="left:470px;top:650px;font-size:80px;letter-spacing:-.04em;color:var(--ink)">fechas encontradas</div>
-  <div style="position:absolute;left:1290px;top:0;width:480px;height:760px;overflow:hidden"><div class="col" style="left:60px">${CARDS.concat(CARDS).map((c,i)=>dc(c,40+i*400,i%2?50:0)).join('')}</div></div>
-  <div class="T" style="left:1350px;top:835px;font-size:52px;line-height:.98;letter-spacing:-.035em;color:var(--ink);white-space:normal;width:400px">Sin que me las dictes.</div>
-</div>`;
-
-/* 6 · Regi trabajando */
-const LIVE=[['Leyendo tu calendario',470,200],['Aprendiendo de Mamá',560,560],['Viendo 30 regalos',1320,200],['Pensando en Andrés',1330,460],['Calendario al día',1370,865]];
-const s6=`<div class="lay" style="background:var(--ink)">
-  <div class="orb" style="left:330px;top:120px;width:760px;height:760px;opacity:.85"></div>
-  <div class="orb" style="left:1390px;top:560px;width:300px;height:300px;opacity:.5"></div>
-  ${LIVE.map(([t,x,y],i)=>`<div class="lp" style="left:${x}px;top:${y}px;animation-delay:${i*.5}s"><i></i>${t}</div>`).join('')}
-  <div class="T" style="left:182px;top:540px;font-size:46px;letter-spacing:-.04em;color:var(--crema);white-space:normal;width:180px;line-height:.98">Mientras tú vives.</div>
-</div>`;
-
-/* 8 · Mándame lo que ves */
-const s8=`<div class="lay" style="background:var(--hoja)">
-  <div style="position:absolute;left:190px;top:330px;width:150px;height:150px;border-radius:44px;background:var(--nar);display:grid;place-items:center"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-  <div class="T" style="left:182px;top:510px;font-size:38px;line-height:1;letter-spacing:-.035em;color:var(--ink);white-space:normal;width:180px">Mándame lo que ves.</div>
-  <div style="position:absolute;left:640px;top:210px;padding:30px 40px;border-radius:44px 44px 12px 44px;background:var(--ink);color:#fff;font:500 46px/1.2 Inter,sans-serif">Vi esto en la feria.<br>¿A quién le sirve?</div>
-  <div class="T" style="left:470px;top:470px;font-size:86px;line-height:.98;letter-spacing:-.045em;color:var(--ink);white-space:normal;width:740px">A Carla: lee antes de dormir.</div>
-  <div class="card" style="left:1330px;top:180px;width:410px;padding:34px;background:var(--verde);color:#fff"><div style="width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22a06b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div><div style="margin-top:26px;font:600 50px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">Guardado para Carla</div><div style="margin-top:12px;font:500 22px Inter,sans-serif;opacity:.85">Cumpleaños · 19 may</div></div>
-  <div style="position:absolute;left:1360px;top:850px;width:390px;height:84px;display:flex;align-items:center;padding:0 30px;border-radius:999px;background:var(--crema);font:500 26px Inter,sans-serif;color:#748297">Escríbele a Regi…<span style="position:absolute;right:12px;width:60px;height:60px;border-radius:50%;background:var(--nar)"></span></div>
-</div>`;
-
-/* escenas individuales: cada pantalla tiene su propia composición (se dibuja dentro de su rectángulo) */
+const GIFT=(s,c='#fff')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg>`;
 const R=i=>{ const d=D[i], ins=d.k==='ipad'?22:11; return {x:d.x+ins,y:d.y+ins,w:d.w-2*ins,h:d.h-2*ins,ph:d.k==='ph',land:d.w>d.h}; };
 const box=(i,html,bg)=>{ const r=R(i); return `<div style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;overflow:hidden;background:${bg||'transparent'}">${html}</div>`; };
+const fill=n=>pjPortrait(n).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:100%;height:100%" ');
+const L=(bg,html)=>`<div class="lay" style="background:${bg}">${html}</div>`;
+
+/* 1 · Regi: la marca en el iPad, la frase repartida en los celulares */
+const RW=[['var(--nar)',''],['var(--sol)','Juntos','var(--ink)'],['var(--rosa)','no se nos','var(--ink)'],['var(--hoja)','pasa nada.','var(--ink)']];
+const s1=i=>{ if(i===0) return L('var(--ink)',box(0,`
+  <div class="k" style="left:48px;top:44px;font-size:15px;color:rgba(255,253,248,.55)">Creado en Chile</div>
+  <div class="T" style="left:36px;top:96px;font-size:300px;color:var(--crema)">Regi</div>
+  <div class="T" style="left:48px;top:388px;font-size:52px;letter-spacing:-.04em;color:var(--crema)">Tu planner de regalos.</div>`));
+  const [bg,t,c]=RW[i-1];
+  return L('var(--ink)',box(i,t?`<div class="T" style="left:18px;bottom:34px;font-size:54px;line-height:.9;letter-spacing:-.05em;color:${c};white-space:normal;width:160px">${t}</div>`
+    :`<div style="position:absolute;inset:0;display:grid;place-items:center">${GIFT(110)}</div>`,bg)); };
+
+/* 2,6 · una persona: el personaje cruza el iPad y baja a los celulares; fecha, ficha y lo que aprendí en los celulares */
+const P=(n,bg,num,mes,fact,tc)=>i=>{
+  const sh=pjPortrait(n).replace('<svg ','<svg class="big" style="left:560px;top:20px;width:800px;height:800px" ');
+  const ov=[ '',
+    box(1,`<div class="T" style="left:14px;top:40px;font-size:150px;color:${tc}">${num}</div><div class="T" style="left:18px;top:190px;font-size:70px;color:${tc}">${mes}</div>`,bg),
+    '',
+    box(3,`<div class="card" style="left:14px;right:14px;bottom:26px;padding:16px 16px 18px;border-radius:22px"><div class="k" style="position:static;font-size:11px;color:rgba(14,16,20,.5)">Tu gente</div><div style="margin-top:6px;font:600 30px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">${n}</div></div>`),
+    box(4,`<div class="nt" style="left:10px;right:10px;bottom:18px;padding:14px 16px;border-radius:22px"><small style="font-size:13px"><i>${G}</i>Lo que aprendí</small><b style="font-size:21px">${fact}</b></div>`)][i];
+  return L(bg,sh+ov); };
+
 /* Tu gente: un personaje distinto en cada pantalla */
-const GENTE=['Papá','Abuela Rosa','Pareja','Andrés'];
-const sGente=i=>`<div class="lay" style="background:var(--ink)">${box(i,`${pjPortrait(GENTE[i]).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:100%;height:100%" ')}<div class="pn">${GENTE[i]}</div>`)}</div>`;
-/* Te aviso: la misma fecha vista en cuatro momentos, una pantalla bloqueada por dispositivo */
+const GENTE=['Abuela Rosa','Papá','Pareja','Andrés','Tío Jorge'];
+const sGente=i=>L('var(--ink)',box(i,`${fill(GENTE[i])}<div class="pn">${GENTE[i]}</div>`));
+
+/* Te aviso: la fecha en el iPad, cuatro momentos en los celulares (pantallas bloqueadas) */
 const AV=[['14 días','Cumpleaños de Mamá en 14 días.','Ya tengo una idea para ella.','var(--coral)','var(--ink)'],
           ['7 días','Te dejé la propuesta para Mamá.','Mamá ¿Cuál es tu Historia? · $29.990','var(--ink)','var(--crema)'],
           ['2 días','Si lo apruebas hoy, llega a tiempo.','Un toque y queda listo.','var(--sol)','var(--ink)'],
           ['Día D','Hoy es el cumple de Mamá.','Ya va en camino.','var(--rosa)','var(--ink)']];
-const sAvisos=i=>{ const [t,b,s2,bg,tc]=AV[i], r=R(i);
-  if(r.ph&&r.land) return `<div class="lay" style="background:var(--ink)">${box(i,`
-    <div class="T" style="left:54px;top:50%;transform:translateY(-50%);font-size:80px;line-height:.85;color:${tc};white-space:normal;width:150px">${t.replace(' ','<br>')}</div>
-    <div class="nt" style="left:200px;right:12px;top:50%;transform:translateY(-50%);padding:16px 18px;border-radius:22px"><small><i>${G}</i>Regi · ahora</small><b style="font-size:22px">${b}</b><div style="margin-top:4px;font:500 15px Inter,sans-serif;color:rgba(255,255,255,.7)">${s2}</div></div>`,bg)}</div>`;
-  const ph=r.ph; return `<div class="lay" style="background:var(--ink)">${box(i,`
-  <div class="T" style="left:${ph?18:34}px;top:${ph?60:40}px;font-size:${ph?108:(r.w>600?260:170)}px;line-height:.84;color:${tc};white-space:normal">${ph?t.replace(' ','<br>'):t}</div>
-  <div class="nt" style="left:${ph?10:28}px;right:${ph?10:28}px;bottom:${ph?14:30}px;${ph?'padding:14px 16px;border-radius:22px':''}"><small><i>${G}</i>Regi · ahora</small><b style="${ph?'font-size:21px':''}">${b}</b><div style="margin-top:6px;font:500 ${ph?15:20}px Inter,sans-serif;color:rgba(255,255,255,.7)">${s2}</div></div>`,bg)}</div>`; };
+const sAvisos=i=>{
+  if(i===0) return L('var(--ink)',box(0,`<div style="position:absolute;left:0;top:0;width:300px;height:100%">${fill('Mamá')}</div>
+    <div class="k" style="left:336px;top:60px;font-size:15px;color:rgba(255,253,248,.55)">Cumpleaños de Mamá</div>
+    <div class="T" style="left:330px;top:100px;font-size:200px;color:var(--crema)">14</div>
+    <div class="T" style="left:336px;top:270px;font-size:90px;color:var(--crema)">marzo</div>
+    <div style="position:absolute;left:336px;bottom:44px;display:flex;gap:10px">${AV.map(a=>`<span style="padding:8px 14px;border-radius:999px;background:${a[3]==='var(--ink)'?'var(--crema)':a[3]};font:600 16px Inter,sans-serif;color:var(--ink)">${a[0]}</span>`).join('')}</div>`,'var(--ink)'));
+  const [t,b,s2,bg,tc]=AV[i-1];
+  return L('var(--ink)',box(i,`
+  <div class="T" style="left:16px;top:60px;font-size:86px;line-height:.84;color:${tc};white-space:normal">${t.replace(' ','<br>')}</div>
+  <div class="nt" style="left:10px;right:10px;bottom:14px;padding:14px 16px;border-radius:22px"><small style="font-size:13px"><i>${G}</i>Regi · ahora</small><b style="font-size:20px">${b}</b><div style="margin-top:6px;font:500 14px Inter,sans-serif;color:rgba(255,255,255,.7)">${s2}</div></div>`,bg)); };
+
+/* 12 fechas: el número en el iPad, las fechas corriendo en los celulares */
+const CARDS=[['14','MAR','Mamá','Cumpleaños','#ff7a45','#ff4d1f'],['2','ABR','Andrés','Cumpleaños','#5fd3b0','#22b38a'],['19','MAY','Carla','Cumpleaños','#ff8fbf','#f0559a'],['21','JUN','Papá','Día del Padre','#6f8cff','#3d5bf0'],['3','AGO','Abuela Rosa','Cumpleaños','#ffd25e','#f7b500'],['22','AGO','Familia Soto','Bautizo','#b9b4ff','#7f7af0'],['12','SEP','Pareja','Aniversario','#e09bff','#b05cf0'],['9','OCT','Tío Jorge','Cumpleaños','#a78bfa','#7c4dff'],['18','NOV','Amigo secreto','Oficina','#ff9a5c','#ff5924'],['24','DIC','Navidad','Familia','#8dd67f','#4fae55']];
+const dc=(c,y,x)=>`<div class="dc" style="left:${x}px;top:${y}px;background:linear-gradient(160deg,${c[4]},${c[5]})"><span class="mo">${c[1]}</span><b>${c[0]}</b><div class="ft"><strong>${c[2]}</strong><small>${c[3].toUpperCase()}</small></div></div>`;
+const s4=i=>{
+  if(i===0) return L('var(--sol)',box(0,`
+    <div class="T" style="left:30px;top:50px;font-size:340px;color:var(--ink)">12</div>
+    <div class="T" style="left:392px;top:84px;font-size:52px;line-height:.92;letter-spacing:-.04em;color:var(--ink);white-space:normal;width:270px">fechas encontradas</div>
+    <div class="T" style="left:40px;top:400px;font-size:46px;letter-spacing:-.035em;color:var(--ink)">Sin que me las dictes.</div>`,'var(--sol)'));
+  const cs=CARDS.slice((i-1)*2).concat(CARDS,CARDS);
+  return L('var(--sol)',box(i,`<div style="position:absolute;left:9px;top:0;transform:scale(.574);transform-origin:0 0"><div class="col" style="left:0;animation-delay:${-(i-1)*4.5}s;${i%2?'':'animation-direction:reverse'}">${cs.slice(0,14).map((c,j)=>dc(c,30+j*400,0)).join('')}</div></div>`,'var(--sol)')); };
+
 /* Regi trabajando: cada pantalla con su propio orbe y su estado */
-const WK=['Leyendo tu calendario','Aprendiendo de Mamá','Viendo 30 regalos','Calendario al día'];
-const sWork=i=>{ const r=R(i), m=Math.min(r.w,r.h); return `<div class="lay" style="background:var(--ink)">${box(i,`
+const WK=['Leyendo tu calendario','Leyendo…','Aprendiendo…','Comparando…','Al día'];
+const sWork=i=>{ const r=R(i), m=Math.min(r.w,r.h); return L('var(--ink)',box(i,`
   <div class="orb" style="left:${r.w/2-m*.45}px;top:${r.h/2-m*.45}px;width:${m*.9}px;height:${m*.9}px;opacity:.9;animation-delay:${-i*2}s"></div>
-  <div style="position:absolute;inset:0;display:grid;place-items:center"><div class="lp" style="position:relative;${r.ph?'height:58px;font-size:20px;padding:0 20px 0 12px;gap:10px':''}"><i style="${r.ph?'width:40px;height:26px':''}"></i>${r.ph&&!r.land?'Leyendo…':WK[i]}</div></div>`)}</div>`; };
-/* Chat real de la web (individual): inicio en un celular, la conversación escribiéndose en el iPad, lo que sabe y el guardado en el otro */
+  <div style="position:absolute;inset:0;display:grid;place-items:center"><div class="lp" style="position:relative;${r.ph?'height:52px;font-size:17px;padding:0 16px 0 10px;gap:9px':''}"><i style="${r.ph?'width:34px;height:24px':''}"></i>${WK[i]}</div></div>`)); };
+
+/* Chat real de la web (individual): la conversación en el iPad; inicio, ficha, guardado y anotado en los celulares */
 const RG='<span class="rg"><i></i><i></i><i></i><i class="o"></i></span>';
 const NERU='https://cdn.shopify.com/s/files/1/1481/4916/files/KKxLjr5jf6_600x.jpg?v=1714769404', DIAR='https://cdn.shopify.com/s/files/1/1481/4916/files/HvqaAJrWOY_600x.png?v=1744055312';
 const words=(t,d0,st)=>t.split(' ').map((w,j)=>`<span class="w" style="--d:${(d0+j*st).toFixed(2)}s">${w} </span>`).join('');
 const inp=(ph)=>`<div class="ci${ph?' sm':''}"><span class="pl">+</span><span class="tx">${ph?'Pregúntale…':'Pregúntale a Regi…'}</span><span class="snd">↑</span></div>`;
-const sChat=i=>{ const r=R(i);
-  if(i===0) return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:70px 18px 16px">
-    <div class="ap" style="--d:.2s">${RG.replace('class="rg"','class="rg lg"')}</div>
-    <div class="ap" style="--d:.4s;margin-top:18px;font:500 38px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">Hola,<br>Rodolfo.</div>
-    <div class="ap" style="--d:.55s;margin-top:8px;font:400 16px Inter,sans-serif;color:#748297">¿Para quién buscamos hoy?</div>
-    <div class="sg ap" style="--d:.8s"><b>Ideas para mi hermana</b><small>Según lo que sé de ella</small></div>
-    <div style="position:absolute;left:12px;right:12px;bottom:14px">${inp(1)}</div></div>`,'#fff')}</div>`;
-  if(i===1) return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:34px 44px">
+const sChat=i=>{
+  if(i===0) return L('var(--ink)',box(0,`<div class="cw" style="padding:26px 36px">
     <div class="hd"><b>Chat</b><span>×</span></div>
-    <div class="ub ap" style="--d:.4s">¿Qué le regalo a mi hermana?</div>
+    <div class="ub ap" style="--d:.4s;margin-top:20px">¿Qué le regalo a mi hermana?</div>
     <div class="rh ap" style="--d:1s">${RG}<b>Regi</b></div>
-    <div class="think">Pensando…</div>
-    <p class="rt">${words('Tu hermana es Carla; le calza el Libro de las Preguntas de Neruda o el Diario de Gratitud, porque lee de noche y son regalos tranquilos para ese momento.',2.4,.075)}</p>
-    <div class="pc">
+    <div class="think" style="left:36px;top:178px">Pensando…</div>
+    <p class="rt" style="font-size:19px;max-width:630px">${words('Tu hermana es Carla; le calza el Libro de las Preguntas de Neruda o el Diario de Gratitud, porque lee de noche y son regalos tranquilos para ese momento.',2.4,.075)}</p>
+    <div class="pc h">
       <div class="pd ap" style="--d:5.2s"><img src="${NERU}" alt=""><b>Libro De Las Preguntas De Neruda</b><small>Ediciones Liebre · $28.750</small><span class="bt">Guardar para Carla</span></div>
       <div class="pd ap" style="--d:5.45s"><img src="${DIAR}" alt=""><b>Diario de Gratitud</b><small>LAFANTINA · $22.990</small><span class="bt pr">Guardar para Carla</span></div>
-    </div></div>`,'#fff')}</div>`;
-  if(i===2) return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:0">
-    <div style="height:300px;position:relative;overflow:hidden">${pjPortrait('Carla').replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:100%;height:100%" ')}</div>
-    <div style="padding:22px 26px"><div style="font:500 44px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">Carla</div><div style="margin-top:4px;font:400 17px Inter,sans-serif;color:#748297">Tu hermana · Cumpleaños 19 may</div>
-    <div class="k" style="position:static;margin-top:18px;font-size:13px;color:#748297">Lo que sé de ella</div>
-    <div class="lr">Lee antes de dormir</div><div class="lr">Lee de noche, como Mamá</div></div>
-    <div class="rcp ap" style="--d:7.2s"><i>✓</i><div><b>Guardado para Carla</b><small>Diario de Gratitud · Ver ficha</small></div></div></div>`,'#fff')}</div>`;
-  return `<div class="lay" style="background:var(--ink)">${box(i,`<div class="cw" style="padding:0;display:grid;place-items:center;background:#f5f7f9"><div style="width:360px;margin-left:50px">${inp()}<div class="ap" style="--d:7.4s;margin-top:12px;text-align:center;font:500 15px Inter,sans-serif;color:#748297">Anotado en Personas › Carla</div></div></div>`,'#fff')}</div>`; };
+    </div></div>`,'#fff'));
+  if(i===1) return L('var(--ink)',box(1,`<div class="cw" style="padding:64px 16px 16px">
+    <div class="ap" style="--d:.2s">${RG.replace('class="rg"','class="rg lg"')}</div>
+    <div class="ap" style="--d:.4s;margin-top:16px;font:500 34px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">Hola,<br>Rodolfo.</div>
+    <div class="ap" style="--d:.55s;margin-top:8px;font:400 15px Inter,sans-serif;color:#748297">¿Para quién buscamos hoy?</div>
+    <div class="sg ap" style="--d:.8s"><b>Ideas para mi hermana</b><small>Según lo que sé de ella</small></div>
+    <div style="position:absolute;left:10px;right:10px;bottom:14px">${inp(1)}</div></div>`,'#fff'));
+  if(i===2) return L('var(--ink)',box(2,`<div class="cw" style="padding:0">
+    <div style="height:180px;position:relative;overflow:hidden">${fill('Carla')}</div>
+    <div style="padding:16px 14px"><div style="font:500 32px/1 'Inter Tight',sans-serif;letter-spacing:-.03em">Carla</div><div style="margin-top:4px;font:400 13px/1.3 Inter,sans-serif;color:#748297">Tu hermana · Cumple 19 may</div>
+    <div class="k" style="position:static;margin-top:14px;font-size:11px;color:#748297">Lo que sé de ella</div>
+    <div class="lr" style="font-size:14px;padding:10px 12px">Lee antes de dormir</div><div class="lr" style="font-size:14px;padding:10px 12px">Le gustan los regalos tranquilos</div></div></div>`,'#fff'));
+  if(i===3) return L('var(--ink)',box(3,`<div class="cw" style="background:#e8f6ef;color:#0b6b48;padding:60px 16px 16px">
+    <div class="ap" style="--d:6.9s"><img src="${DIAR}" alt="" style="display:block;width:100%;height:150px;object-fit:cover;border-radius:18px"></div>
+    <div class="ap" style="--d:7.1s;margin-top:18px;width:52px;height:52px;border-radius:50%;background:#22a06b;color:#fff;display:grid;place-items:center;font:700 26px Inter,sans-serif">✓</div>
+    <div class="ap" style="--d:7.2s;margin-top:14px;font:600 28px/1 'Inter Tight',sans-serif;letter-spacing:-.02em">Guardado para Carla</div>
+    <div class="ap" style="--d:7.3s;margin-top:8px;font:500 14px Inter,sans-serif;opacity:.8">Diario de Gratitud · Cumple 19 may</div></div>`,'#fff'));
+  return L('var(--ink)',box(4,`<div class="cw" style="padding:0 10px;display:grid;place-items:center;align-content:center;background:#f5f7f9"><div style="width:168px">${inp(1)}</div><div class="ap" style="--d:7.4s;margin-top:12px;text-align:center;font:500 14px/1.35 Inter,sans-serif;color:#748297">Anotado en<br>Personas › Carla</div></div>`,'#fff')); };
 const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),sChat];
 const DUR=SC.map(x=>x===sChat?11500:6500);
 const ART=i=>SC.map(x=>typeof x==='function'?x(i):x).join('');
