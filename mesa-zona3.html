@@ -113,7 +113,15 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 .rcp{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:#e8f6ef;color:#0b6b48}
 .rcp i{width:40px;height:40px;border-radius:50%;background:#22a06b;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
 .rcp b{display:block;font:600 19px Inter,sans-serif}.rcp small{display:block;margin-top:2px;font:500 14px Inter,sans-serif;opacity:.8}
-</style></head><body>
+/* una pantalla por link: sin mesa ni marco, la escena llena el dispositivo */
+.one,.one body{background:#000}
+.one #st{left:0;top:0}
+.one .tb,.one .cam,.one .isl,.one .sc::after{display:none}
+.one .dv{background:none;box-shadow:none;border-radius:0}
+.one .dv .sc{border-radius:0}
+.one body{cursor:none}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000"></head><body>
 <div id="st"><div class="tb"></div><div id="devs"></div></div>
 <script>
 const pjPortrait=(()=>{
@@ -236,8 +244,8 @@ const s4=i=>{
     <div class="T" data-count="12" style="left:24px;top:70px;font-size:420px;color:var(--ink)">12</div>
     <div class="T" style="left:40px;top:470px;font-size:88px;line-height:.9;letter-spacing:-.045em;color:var(--ink);white-space:normal;width:460px">fechas encontradas</div>`,'var(--sol)'));
   if(R(i).land) return L('var(--sol)',box(i,`<div class="T" style="left:58px;top:50%;transform:translateY(-50%);font-size:48px;line-height:.95;letter-spacing:-.04em;color:var(--ink);white-space:normal;width:360px">Sin que me las dictes.</div>`,'var(--sol)'));
-  const cs=CARDS.slice((i-1)*2).concat(CARDS,CARDS);
-  return L('var(--sol)',box(i,`<div style="position:absolute;left:9px;top:0;transform:scale(.574);transform-origin:0 0"><div class="col" style="left:0;animation-delay:${-(i-1)*4.5}s;${i%2?'':'animation-direction:reverse'}">${cs.slice(0,14).map((c,j)=>dc(c,30+j*400,0)).join('')}</div></div>`,'var(--sol)')); };
+  const cs=CARDS.slice(((i-1)*3)%CARDS.length).concat(CARDS,CARDS);
+  return L('var(--sol)',box(i,`<div style="position:absolute;left:9px;top:0;transform:scale(.574);transform-origin:0 0"><div class="col" style="left:0;animation-delay:${-(i-1)*7}s;${i%2?'':'animation-direction:reverse'}">${cs.slice(0,14).map((c,j)=>dc(c,30+j*400,0)).join('')}</div></div>`,'var(--sol)')); };
 
 /* Regi trabajando: cada pantalla con su propio orbe y su estado */
 const WK=['Leyendo tu calendario','Leyendo…','Aprendiendo…','Comparando…','Al día'];
@@ -307,10 +315,29 @@ const MOM={7:[[[...C0(1),0],[386,160,.45]],0],
 const show=(n,prev)=>{ arts.forEach(a=>{ [...a.children].forEach((l,j)=>{ if(!l.classList.contains('lay')) return; l.classList.toggle('out',j===prev); l.classList.toggle('on',j===n); }); });
   tms.forEach(clearTimeout); tms=[]; if(prev>=0||n>0) cascade(); count(n);
   if(SC[n]===sChat){ hop(MOM[7][0],.1); tms.push(setTimeout(()=>hop(MOM[7.1][0]),MOM[7.1][1]*1000)); } };
-show(0,-1);
-let auto=0; const step=()=>{ auto=setTimeout(()=>{ const p=k; k=(k+1)%SC.length; show(k,p); setTimeout(()=>arts.forEach(a=>a.children[p].classList.remove('out')),2300); step(); },DUR[k]); }; step();
+/* reloj común: todas las pantallas calculan la escena desde la hora del dispositivo (sincronizada por internet),
+   así cada link (?p=1…5) va al mismo tiempo que los demás sin depender de la red */
+const TOTAL=DUR.reduce((a,b)=>a+b,0);
+const at=t=>{ let m=((t%TOTAL)+TOTAL)%TOTAL, n=0; while(m>=DUR[n]){ m-=DUR[n]; n++; } return {n,left:DUR[n]-m}; };
+let auto=0, cur=-1;
+const tick=()=>{ clearTimeout(auto); const {n,left}=at(Date.now());
+  if(n!==cur){ const p=cur; cur=k=n; show(n,p); if(p>=0) setTimeout(()=>arts.forEach(a=>a.children[p]&&a.children[p].classList.remove('out')),2300); }
+  auto=setTimeout(tick,Math.max(40,left+15)); };
 /* para revisar: ?e=3 fija una escena */
-const fe=new URLSearchParams(location.search).get('e'); if(fe!==null){ clearTimeout(auto); show(+fe,-1); }
-function fit(){ const s=Math.min(innerWidth/940,innerHeight/1600), st=document.getElementById('st'); st.style.transform=`scale(${s}) translate(-50%,-50%)`; }
+const qs=new URLSearchParams(location.search), fe=qs.get('e');
+if(fe!==null) show(+fe,-1); else { tick(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) tick(); }); }
+/* una pantalla por link: ?p=1 iPad · 2 celular al lado · 3 horizontal · 4 izquierdo · 5 abajo */
+const ONE=Math.max(0,Math.min(D.length,+qs.get('p')||0))-1;
+if(ONE>=0){ document.documentElement.classList.add('one');
+  document.querySelectorAll('.dv').forEach((el,i)=>{ if(i!==ONE) el.remove(); });
+  document.title='Regi · Mesa '+(ONE+1);
+  /* pantalla encendida y a pantalla completa con el primer toque */
+  const wake=()=>{ try{ navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{}); }catch(e){} };
+  wake(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wake(); });
+  addEventListener('pointerup',()=>{ wake(); const d=document.documentElement; if(!document.fullscreenElement&&d.requestFullscreen) d.requestFullscreen().catch(()=>{}); }); }
+function fit(){ const st=document.getElementById('st');
+  if(ONE>=0){ const r=R(ONE), s=Math.max(innerWidth/r.w,innerHeight/r.h);
+    st.style.transform=`translate(${innerWidth/2-(r.x+r.w/2)*s}px,${innerHeight/2-(r.y+r.h/2)*s}px) scale(${s})`; return; }
+  const s=Math.min(innerWidth/940,innerHeight/1600); st.style.transform=`scale(${s}) translate(-50%,-50%)`; }
 addEventListener('resize',fit); fit();
 </script></body></html>

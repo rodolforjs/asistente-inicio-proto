@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regi · Dispositivos</title>
+<link rel="icon" href="assets/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Montaje de la expo: un link por dispositivo, con su QR para abrirlo en la pantalla que corresponde */
+:root{--ink:#0e1014;--mut:#6b7280;--line:#e6e3dc;--bg:#f6f4ef;--card:#fff;--nar:#ff5924}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 16px 60px}
+h1{margin:0;font:600 40px/1 'Inter Tight',sans-serif;letter-spacing:-.03em}
+h1 i{color:var(--nar);font-style:normal}
+.sub{margin:10px 0 0;color:var(--mut);max-width:620px}
+h2{margin:40px 0 14px;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.c{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.c b{font:600 17px Inter,sans-serif}.c small{color:var(--mut)}
+.qr{align-self:center;width:150px;height:150px;padding:8px;background:#fff}.qr img,.qr canvas{width:100%!important;height:100%!important}
+.c a{color:var(--ink);font:500 13px ui-monospace,monospace;word-break:break-all}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:6px;border-radius:7px;background:var(--ink);color:#fff;font:600 13px Inter,sans-serif}
+.note{margin-top:28px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--mut)}
+.note b{color:var(--ink)}
+</style></head><body><main>
+<h1>Dispositivos<i>.</i></h1>
+<p class="sub">Escanea el QR desde cada pantalla. Las de la mesa (zona 3) y las animaciones van con la hora del dispositivo, así quedan sincronizadas sin tocar nada.</p>
+<div id="out"></div>
+<p class="note"><b>Para la expo:</b> hora automática activada en todos los dispositivos · tocar la pantalla una vez (deja la pantalla encendida y completa) · en iPhone, Compartir › Agregar a inicio para verla sin barras · los celulares de la mesa con rotación libre (el 3 va horizontal).</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const G=[
+ ['Mesa zona 3 · una pantalla por dispositivo',[
+  ['1','iPad (vertical, arriba a la izquierda)','mesa-zona3.html?p=1'],
+  ['2','Celular al lado del iPad','mesa-zona3.html?p=2'],
+  ['3','Celular horizontal','mesa-zona3.html?p=3'],
+  ['4','Celular abajo a la izquierda','mesa-zona3.html?p=4'],
+  ['5','Celular abajo','mesa-zona3.html?p=5'],
+  ['','Mesa completa (vista previa)','mesa-zona3.html']]],
+ ['Animaciones',[
+  ['','Lentes','lentes.html'],
+  ['','Refri','refri.html']]],
+ ['Interactivos',[
+  ['','Auto (iPad)','auto.html'],
+  ['','Celular (avisos)','celu.html'],
+  ['','Presentación','presentacion.html']]]];
+const base=location.href.replace(/[^/]*$/,'');
+document.getElementById('out').innerHTML=G.map(([t,l],gi)=>`<h2>${t}</h2><div class="g">${l.map(([n,name,u],i)=>`<div class="c"><b>${n?`<span class="n">${n}</span>`:''}${name}</b><div class="qr" id="q${gi}_${i}"></div><a href="${u}" target="_blank" rel="noopener">${base+u}</a></div>`).join('')}</div>`).join('');
+G.forEach(([t,l],gi)=>l.forEach(([n,name,u],i)=>{ try{ new QRCode(document.getElementById(`q${gi}_${i}`),{text:base+u,width:300,height:300,correctLevel:QRCode.CorrectLevel.M}); }catch(e){} }));
+</script></body></html>

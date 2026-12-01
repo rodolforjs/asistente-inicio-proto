@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Regi · Lentes</title>
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" href="assets/icon-192.png">
+<style>
+/* Lentes en modo animación: la simulación real de la web, actuada sola y en bucle */
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#veil{position:fixed;inset:0;background:#000;opacity:1;transition:opacity .9s ease;pointer-events:none;z-index:2}
+#veil:not(.on){opacity:0}
+#tap{position:fixed;z-index:3;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(255,255,255,.8);opacity:0;pointer-events:none}
+#tap.go{animation:tp .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes tp{0%{opacity:0;transform:scale(1.5)}30%{opacity:1;transform:scale(1)}45%{transform:scale(.82)}100%{opacity:0;transform:scale(1.1)}}
+</style></head><body>
+<iframe id="app" title="Regi"></iframe><div id="veil" class="on"></div><span id="tap"></span>
+<script>window.DEV='lentes';</script><script src="sim-loop.js?v=1"></script>
+</body></html>
