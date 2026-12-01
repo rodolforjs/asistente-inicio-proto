@@ -1,12 +1,13 @@
 /* Regi · lentes y refri en modo animación (para dejar corriendo en un dispositivo de la expo).
    Carga la web real (index.html?spot=1), abre la simulación y la actúa sola: aparece Regi, "alguien" responde, queda guardado, y vuelve a empezar.
    Ciclo amarrado a la hora del dispositivo: dos pantallas con el mismo link van iguales.
-   Uso: lentes.html · refri.html (definen window.DEV). Tecla espacio o doble toque = reiniciar ahora. */
+   Uso: lentes-refri.html (window.DEV='lentes,refri': se turnan, una por ciclo). Tecla espacio o doble toque = reiniciar ahora. */
 (()=>{
-const DEV=window.DEV, CYCLE=16000;
+const DEVS=String(window.DEV).split(','), CYCLE=16000;
+const which=()=>{ const c=Math.floor((Date.now()-OFF+500)/CYCLE); return {d:DEVS[((c%DEVS.length)+DEVS.length)%DEVS.length], c:Math.floor(c/DEVS.length)}; };
 const $=id=>document.getElementById(id);
 const F=$('app'), V=$('veil'), TAP=$('tap');
-let W=null, E=c=>{ try{ return W.eval(c); }catch(e){ console.warn(e); } }, tms=[], loop=0, OFF=0;
+let OFF=0, W=null, E=c=>{ try{ return W.eval(c); }catch(e){ console.warn(e); } }, tms=[], loop=0;
 const at=(ms,f)=>tms.push(setTimeout(f,ms));
 const q=s=>W&&W.document.querySelector(s);
 /* toque visible sobre un botón de la web (el iframe ocupa toda la pantalla: sus coordenadas son las de la página) */
@@ -31,7 +32,7 @@ const SC={
 function run(){
   tms.forEach(clearTimeout); tms=[]; if(!W) return;
   V.classList.remove('on');
-  SC[DEV](); loop++;
+  const w=which(); loop=w.c; SC[w.d]();
   at(CYCLE-1100,()=>V.classList.add('on'));
 }
 /* el ciclo cae en la misma hora en todas las pantallas */
