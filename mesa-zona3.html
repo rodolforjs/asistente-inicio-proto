@@ -81,7 +81,7 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 @keyframes lpf{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 
 /* Regi pensando */
-.tl{aspect-ratio:1;border-radius:12px;background:#ece8e0 center/cover;opacity:1}
+.tl{aspect-ratio:1;border-radius:14px;background:#fff center/cover;box-shadow:0 0 0 1px #ebe7df;opacity:1}
 .on .tl{animation:tlo .5s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(1.3s + var(--l)*1s)}
 .on .tl[style*="--l:3"]{animation:tlw .6s cubic-bezier(.2,.8,.2,1) 4.1s forwards}
 @keyframes tlo{to{opacity:.12;transform:scale(.9)}}
@@ -242,7 +242,7 @@ const P=(n,bg,num,mes,fact,tc,rel,src,idea)=>i=>{
 const GENTE=['Abuela Rosa','Papá','Pareja','Andrés','Tío Jorge'];
 const sGente=i=>{ const r=R(i), n=GENTE[i];
   const nm=r.land?`<div class="T" style="left:62px;top:28px;font-size:46px;color:var(--ink);white-space:normal;width:170px;line-height:.9">${n}</div>`
-    :`<div class="T" style="left:${r.ph?16:38}px;top:${r.ph?62:40}px;font-size:${r.ph?44:104}px;line-height:.9;color:var(--ink);white-space:normal;width:${r.w-30}px">${n}</div>`;
+    :`<div class="T" style="left:${r.ph?16:38}px;top:${r.ph?62:40}px;font-size:${r.ph?44:104}px;line-height:.9;color:var(--ink);white-space:normal;width:${r.w-(r.ph?32:76)}px">${n}</div>`;
   const pic=r.land?`<div style="position:absolute;right:0;top:0;bottom:0;width:230px">${whole(n)}</div>`:whole(n);
   return L('var(--ink)',box(i,pic+nm,pbg(n))); };
 
@@ -293,7 +293,7 @@ const sThink=i=>{
   if(i===0) return L('var(--crema)',box(0,`
     <div class="k" style="left:40px;top:42px;font-size:15px;color:rgba(14,16,20,.5)">Pensando en Andrés</div>
     ${STEPS.map(([n,t],q)=>`<div class="stp" style="--q:${q};position:absolute;left:34px;top:76px"><div class="T" style="position:static;font-size:170px;color:var(--ink)">${n}</div><div style="margin:12px 0 0 6px;font:500 24px Inter,sans-serif;color:#5b6472">${t}</div></div>`).join('')}
-    <div style="position:absolute;left:36px;right:36px;top:330px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+    <div style="position:absolute;left:40px;right:40px;bottom:40px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
       ${LV.map((l,j)=>`<span class="tl" style="--l:${l};background-image:url('${(l===3?POOL[0]:POOL[(j*5)%POOL.length===0?1:(j*5)%POOL.length])}')"></span>`).join('')}</div>`,'var(--crema)'));
   if(i===4){ const [t,s2,u]=PR.zorro; return L('var(--crema)',box(4,`<div class="cw" style="background:var(--crema);padding:56px 14px 16px">
     <div class="ap" style="--d:4.4s"><img src="${u}" alt="" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:18px"></div>
@@ -301,9 +301,9 @@ const sThink=i=>{
     <div class="ap" style="--d:4.6s;margin-top:6px;font:600 24px/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em">${t}</div>
     <div class="ap" style="--d:4.7s;margin-top:6px;font:500 13px Inter,sans-serif;color:#748297">${s2}</div></div>`,'var(--crema)')); }
   const [lg,app,a1,a2]=SRC[i-1], r=R(i);
-  return L('var(--crema)',box(i,`<div class="src" style="--q:${i-1};position:absolute;${r.land?'left:64px;right:20px;top:50%;transform:translateY(-50%)':'left:14px;right:14px;top:50%;transform:translateY(-50%)'}">
+  return L('var(--crema)',box(i,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:${r.land?'0 22px 0 64px':'0 16px'}"><div class="src" style="--q:${i-1}">
     <div style="display:flex;align-items:center;gap:10px"><img src="${LOGO[lg]}" alt="" style="width:34px;height:34px;padding:5px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #e6e3dc"><span style="font:600 15px Inter,sans-serif;color:#5b6472">${app}</span></div>
-    <div style="margin-top:14px;font:600 ${r.land?24:28}px/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--ink)">${a1}<br><span style="color:#5b6472">${a2}</span></div></div>`,'var(--crema)')); };
+    <div style="margin-top:${r.land?10:16}px;font:600 ${r.land?27:26}px/1.08 'Inter Tight',sans-serif;letter-spacing:-.025em;color:var(--ink)">${a1}<br><span style="color:#5b6472">${a2}</span></div></div></div>`,'var(--crema)')); };
 
 /* Chat real de la web (individual): la conversación en el iPad; inicio, ficha, guardado y anotado en los celulares */
 const RG='<span class="rg"><i></i><i></i><i></i><i class="o"></i></span>';
