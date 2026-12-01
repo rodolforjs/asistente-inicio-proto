@@ -21,9 +21,21 @@ html,body{margin:0;height:100%;background:#e9e7e2;overflow:hidden;font-family:In
 .sc::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%)}
 .art{position:absolute;left:0;top:0;width:940px;height:1600px}
 /* barrida: la escena nueva entra de izquierda a derecha cruzando todas las pantallas */
-.lay{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);z-index:0}
+.lay{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 100% 0);z-index:0}
 .lay.out{clip-path:inset(0);z-index:1}
-.lay.on{clip-path:inset(0);z-index:2;transition:clip-path 1.1s cubic-bezier(.75,0,.15,1)}
+.lay.on{clip-path:inset(0);z-index:2;transition:clip-path 1s cubic-bezier(.7,0,.2,1) var(--dl,0s)}
+.lay.out .bi{animation:sink .9s cubic-bezier(.5,0,.75,0) var(--dl,0s) both}
+@keyframes sink{to{opacity:.2;transform:translateY(-30px) scale(.97)}}
+/* el contenido de cada pantalla sube suave cuando le llega la escena */
+.bi{position:absolute;inset:0}
+.on .bi{animation:rise 1s cubic-bezier(.2,.8,.2,1) calc(var(--dl,0s) + .3s) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.985)}}
+/* el punto de Regi: recorre las pantallas en orden y las conecta */
+.rl{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;z-index:7;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 9%,#ff5924 22%,rgba(255,89,36,.35) 42%,rgba(255,89,36,0) 70%)}
+.rl.t{width:110px;height:110px;margin:-55px 0 0 -55px;background:radial-gradient(circle,rgba(255,89,36,.55),rgba(255,89,36,0) 70%)}
+.chip{opacity:.28;transition:none}.on .chip{animation:chip .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k)*.22s + .9s)}
+@keyframes chip{60%{transform:scale(1.12)}to{opacity:1;transform:none}}
 .T{position:absolute;font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.06em;line-height:.82;white-space:nowrap}
 .k{position:absolute;font:600 22px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 /* personajes */
@@ -169,7 +181,7 @@ const D=[
 const G='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg>';
 const GIFT=(s,c='#fff')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7ZM12 7c2-4 6-4 6-1.5S15 7 12 7Z"/></svg>`;
 const R=i=>{ const d=D[i], ins=d.k==='ipad'?22:11; return {x:d.x+ins,y:d.y+ins,w:d.w-2*ins,h:d.h-2*ins,ph:d.k==='ph',land:d.w>d.h}; };
-const box=(i,html,bg)=>{ const r=R(i); return `<div style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;overflow:hidden;background:${bg||'transparent'}">${html}</div>`; };
+const box=(i,html,bg)=>{ const r=R(i); return `<div style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;overflow:hidden;background:${bg||'transparent'}"><div class="bi">${html}</div></div>`; };
 const fill=n=>pjPortrait(n).replace('<svg ','<svg class="big" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:100%;height:100%" ');
 const L=(bg,html)=>`<div class="lay" style="background:${bg}">${html}</div>`;
 
@@ -207,7 +219,7 @@ const sAvisos=i=>{
     <div class="k" style="left:40px;top:380px;font-size:15px;color:rgba(255,253,248,.55)">Cumpleaños de Mamá</div>
     <div class="T" style="left:32px;top:418px;font-size:180px;color:var(--crema)">14</div>
     <div class="T" style="left:40px;top:574px;font-size:80px;color:var(--crema)">marzo</div>
-    <div style="position:absolute;left:40px;bottom:36px;display:flex;gap:10px">${AV.map(a=>`<span style="padding:8px 14px;border-radius:999px;background:${a[3]==='var(--ink)'?'var(--crema)':a[3]};font:600 16px Inter,sans-serif;color:var(--ink)">${a[0]}</span>`).join('')}</div>`,'var(--ink)'));
+    <div style="position:absolute;left:40px;bottom:36px;display:flex;gap:10px">${AV.map((a,q)=>`<span class="chip" style="--k:${q+1};padding:8px 14px;border-radius:999px;background:${a[3]==='var(--ink)'?'var(--crema)':a[3]};font:600 16px Inter,sans-serif;color:var(--ink)">${a[0]}</span>`).join('')}</div>`,'var(--ink)'));
   const [t,b,s2,bg,tc]=AV[i-1];
   if(R(i).land) return L('var(--ink)',box(i,`
     <div class="T" style="left:54px;top:50%;transform:translateY(-50%);font-size:60px;line-height:.85;color:${tc};white-space:normal;width:120px">${t.replace(' ','<br>')}</div>
@@ -221,7 +233,7 @@ const CARDS=[['14','MAR','Mamá','Cumpleaños','#ff7a45','#ff4d1f'],['2','ABR','
 const dc=(c,y,x)=>`<div class="dc" style="left:${x}px;top:${y}px;background:linear-gradient(160deg,${c[4]},${c[5]})"><span class="mo">${c[1]}</span><b>${c[0]}</b><div class="ft"><strong>${c[2]}</strong><small>${c[3].toUpperCase()}</small></div></div>`;
 const s4=i=>{
   if(i===0) return L('var(--sol)',box(0,`
-    <div class="T" style="left:24px;top:70px;font-size:420px;color:var(--ink)">12</div>
+    <div class="T" data-count="12" style="left:24px;top:70px;font-size:420px;color:var(--ink)">12</div>
     <div class="T" style="left:40px;top:470px;font-size:88px;line-height:.9;letter-spacing:-.045em;color:var(--ink);white-space:normal;width:460px">fechas encontradas</div>`,'var(--sol)'));
   if(R(i).land) return L('var(--sol)',box(i,`<div class="T" style="left:58px;top:50%;transform:translateY(-50%);font-size:48px;line-height:.95;letter-spacing:-.04em;color:var(--ink);white-space:normal;width:360px">Sin que me las dictes.</div>`,'var(--sol)'));
   const cs=CARDS.slice((i-1)*2).concat(CARDS,CARDS);
@@ -268,22 +280,35 @@ const sChat=i=>{
   return L('var(--ink)',box(2,`<div class="cw" style="padding:0 10px;display:grid;place-items:center;align-content:center;background:#f5f7f9"><div style="width:168px">${inp(1)}</div><div class="ap" style="--d:7.4s;margin-top:12px;text-align:center;font:500 14px/1.35 Inter,sans-serif;color:#748297">Anotado en<br>Personas › Carla</div></div>`,'#fff')); };
 const SC=[s1,P('Mamá','var(--rosa)','14','MAR','Guarda las historias de la familia','var(--crema)'),sGente,sAvisos,s4,sWork,P('Carla','var(--sol)','19','MAY','Lee antes de dormir','var(--ink)'),sChat];
 const DUR=SC.map(x=>x===sChat?11500:6500);
+const STEP=.22;
 const ART=i=>SC.map(x=>typeof x==='function'?x(i):x).join('');
 document.getElementById('devs').innerHTML=D.map((d,i)=>{
   const isl=d.k==='ph'?(d.w>d.h?`<span class="isl" style="left:22px;top:${d.h/2-40}px;width:24px;height:80px"></span>`:`<span class="isl" style="left:${d.w/2-45}px;top:22px;width:90px;height:24px"></span>`):'';
   const cam=d.k==='ipad'?(d.w>d.h?`<span class="cam" style="left:7px;top:${d.h/2-4}px"></span>`:`<span class="cam" style="left:${d.w/2-4}px;top:7px"></span>`):'';
-  return `<div class="dv ${d.k}" style="left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px;transform:rotate(${d.r}deg)">${cam}${isl}<div class="sc"><div class="art">${ART(i)}</div></div></div>`;
+  return `<div class="dv ${d.k}" style="--dl:${(i*STEP).toFixed(2)}s;left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px;transform:rotate(${d.r}deg)">${cam}${isl}<div class="sc"><div class="art">${ART(i)}<div class="rl t"></div><div class="rl"></div></div></div></div>`;
 }).join('');
 /* cada pantalla muestra su trozo: contra-rota y desplaza la escena según su posición */
 document.querySelectorAll('.dv').forEach((el,i)=>{ const d=D[i], ins=d.k==='ipad'?22:11, a=el.querySelector('.art');
   a.style.transformOrigin='0 0';
   a.style.transform=`translate(${d.w/2-ins}px,${d.h/2-ins}px) rotate(${-d.r}deg) translate(${-(d.x+d.w/2)}px,${-(d.y+d.h/2)}px)`;
 });
-/* secuencia: cada 6,5 s la escena nueva barre la mesa de izquierda a derecha */
-const arts=[...document.querySelectorAll('.art')]; let k=0;
-const show=(n,prev)=>arts.forEach(a=>{ const L=a.children; [...L].forEach((l,j)=>{ l.classList.toggle('out',j===prev); l.classList.toggle('on',j===n); }); });
+/* secuencia: la escena nueva baja en cascada, del iPad a cada celular, guiada por el punto de Regi */
+const arts=[...document.querySelectorAll('.art')]; let k=0, tms=[];
+const C0=i=>{ const r=R(i); return [r.x+r.w/2,r.y+r.h/2]; };
+/* el punto viaja por una lista de puntos [x,y,t(s)] en coordenadas de la mesa; como cada pantalla es un trozo de la misma escena, aparece pasando de una a otra */
+const hop=(pts,delay=0)=>{ const T=pts[pts.length-1][2], fr=pts.map(([x,y,t],q)=>({transform:`translate(${x}px,${y}px) scale(${q===0||q===pts.length-1?.4:1})`,opacity:q===0||q===pts.length-1?0:1,offset:t/T,easing:'cubic-bezier(.45,0,.25,1)'}));
+  document.querySelectorAll('.rl').forEach(el=>el.animate(fr,{duration:T*1000,delay:delay*1000+(el.classList.contains('t')?70:0),fill:'none'})); };
+const cascade=()=>hop([[C0(0)[0],-60,0],...D.map((d,i)=>[...C0(i),.15+i*STEP+.18]),[C0(4)[0],1700,.15+5*STEP+.3]]);
+const count=n=>arts.forEach(a=>a.children[n].querySelectorAll('[data-count]').forEach(el=>{ const to=+el.dataset.count, t0=performance.now()+700;
+  el.textContent='0'; const f=t=>{ const q=Math.max(0,Math.min(1,(t-t0)/1300)); el.textContent=Math.round(to*(1-Math.pow(1-q,3))); if(q<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }));
+/* momentos dentro de una escena: el chat manda el regalo guardado del iPad a los celulares */
+const MOM={7:[[[...C0(1),0],[386,160,.45]],0],
+           7.1:[[[377,714,0],[...C0(4),.55],[...C0(2),1.05]],6.55]};
+const show=(n,prev)=>{ arts.forEach(a=>{ [...a.children].forEach((l,j)=>{ if(!l.classList.contains('lay')) return; l.classList.toggle('out',j===prev); l.classList.toggle('on',j===n); }); });
+  tms.forEach(clearTimeout); tms=[]; if(prev>=0||n>0) cascade(); count(n);
+  if(SC[n]===sChat){ hop(MOM[7][0],.1); tms.push(setTimeout(()=>hop(MOM[7.1][0]),MOM[7.1][1]*1000)); } };
 show(0,-1);
-let auto=0; const step=()=>{ auto=setTimeout(()=>{ const p=k; k=(k+1)%SC.length; show(k,p); setTimeout(()=>arts.forEach(a=>a.children[p].classList.remove('out')),1300); step(); },DUR[k]); }; step();
+let auto=0; const step=()=>{ auto=setTimeout(()=>{ const p=k; k=(k+1)%SC.length; show(k,p); setTimeout(()=>arts.forEach(a=>a.children[p].classList.remove('out')),2300); step(); },DUR[k]); }; step();
 /* para revisar: ?e=3 fija una escena */
 const fe=new URLSearchParams(location.search).get('e'); if(fe!==null){ clearTimeout(auto); show(+fe,-1); }
 function fit(){ const s=Math.min(innerWidth/940,innerHeight/1600), st=document.getElementById('st'); st.style.transform=`scale(${s}) translate(-50%,-50%)`; }
