@@ -371,13 +371,24 @@ const show=(n,prev)=>{ arts.forEach(a=>{ [...a.children].forEach((l,j)=>{ if(!l.
    así cada link (?p=1…5) va al mismo tiempo que los demás sin depender de la red */
 const TOTAL=DUR.reduce((a,b)=>a+b,0);
 const at=t=>{ let m=((t%TOTAL)+TOTAL)%TOTAL, n=0; while(m>=DUR[n]){ m-=DUR[n]; n++; } return {n,left:DUR[n]-m}; };
+/* la hora sale del servidor (cabecera Date de GitHub Pages), no del reloj del aparato: si un celular tiene la hora
+   corrida unos segundos igual va con los demás. Se pide hasta que el segundo del servidor cambia, así el desfase queda
+   en décimas; mientras tanto se usa la hora del aparato. */
+let OFF=0;
+const now=()=>Date.now()+OFF;
+async function syncClock(){ try{ let prev=null;
+  for(let i=0;i<50;i++){ const a=Date.now(), r=await fetch(location.pathname+'?clk='+Math.random(),{method:'HEAD',cache:'no-store'}), b=Date.now();
+    const d=Date.parse(r.headers.get('date')); if(isNaN(d)) return;
+    if(prev!==null&&d!==prev){ OFF=d-(a+b)/2; tick(); return; }
+    prev=d; await new Promise(z=>setTimeout(z,50)); }
+} catch(e){} }
 let auto=0, cur=-1;
-const tick=()=>{ clearTimeout(auto); const {n,left}=at(Date.now());
+const tick=()=>{ clearTimeout(auto); const {n,left}=at(now());
   if(n!==cur){ const p=cur; cur=k=n; show(n,p); if(p>=0) setTimeout(()=>arts.forEach(a=>a.children[p]&&a.children[p].classList.remove('out')),2300); }
   auto=setTimeout(tick,Math.max(40,left+15)); };
 /* para revisar: ?e=3 fija una escena */
 const qs=new URLSearchParams(location.search), fe=qs.get('e');
-if(fe!==null) show(+fe,-1); else { tick(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) tick(); }); }
+if(fe!==null) show(+fe,-1); else { tick(); syncClock(); setInterval(syncClock,5*60*1000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tick(); syncClock(); } }); }
 /* una pantalla por link: ?p=1 iPad · 2 celular al lado · 3 horizontal · 4 izquierdo · 5 abajo */
 const ONE=Math.max(0,Math.min(D.length,+qs.get('p')||0))-1;
 if(ONE>=0){ document.documentElement.classList.add('one');
